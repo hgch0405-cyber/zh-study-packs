@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">실전 중국어</string>
+    <string name="title_activity_main">실전 중국어</string>
+    <string name="package_name">com.hgch.zhstudy</string>
+    <string name="custom_url_scheme">com.hgch.zhstudy</string>
+</resources>

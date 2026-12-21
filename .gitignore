@@ -1,0 +1,4 @@
+node_modules/
+*.keystore
+keystore.properties
+__pycache__/

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>실전 중국어</title>
+<style>
+:root{--bg:#111418;--card:#1b2027;--line:#2a313b;--tx:#eef1f5;--mut:#9aa4b2;--acc:#ff6b4a;--ok:#3ecf8e;--star:#ffc940}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Noto Sans SC",sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 70px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+header h1{font-size:18px;margin:0}
+header small{color:var(--mut)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0c0e11;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:13px;padding:10px 0 12px;position:relative}
+nav button b{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:var(--acc)}
+nav .badge{position:absolute;top:4px;left:calc(50% + 8px);background:var(--acc);color:#fff;font-size:11px;border-radius:9px;padding:1px 6px}
+section{display:none;padding:0 16px}
+section.on{display:block}
+select,button.btn,input[type=file]{font:inherit}
+.btn{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:16px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.wide{width:100%}
+select{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.chip{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.tap{position:relative;border-radius:14px;padding:10px 44px 10px 10px;margin:6px -10px;transition:background .2s}
+.tap.speaking{background:rgba(255,107,74,.12)}
+.tap .st{position:absolute;right:10px;top:12px;font-size:26px;color:var(--line)}
+.tap.marked .st{color:var(--star)}
+.zh{font-size:52px;font-weight:700;letter-spacing:2px;line-height:1.2}
+.py{color:var(--acc);font-size:18px;margin-top:4px}
+.ko{color:var(--mut);font-size:18px;margin-top:6px}
+.sz{font-size:24px;line-height:1.45;font-weight:600}
+.sp{color:var(--acc);font-size:15px;margin-top:4px}
+.sk{color:var(--mut);font-size:16px;margin-top:4px}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin:6px 0}
+.ctrl{display:flex;justify-content:space-around;align-items:center;margin:14px 0 6px}
+.ctrl button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:50%;width:72px;height:72px;font-size:28px}
+.ctrl button.big{width:96px;height:96px;font-size:40px;background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin:6px 2px}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.row .main{flex:1;min-width:0}
+.row .main div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .w{font-size:20px;font-weight:700}
+.row .s{color:var(--mut);font-size:14px}
+.sbtn{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:6px 8px;font-size:13px;white-space:nowrap}
+.sbtn.on{border-color:var(--star);color:var(--star)}
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:12px}
+.setrow label{flex:1}
+.setrow small{display:block;color:var(--mut)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mut);padding:8px 10px;font-size:14px}
+.seg button.on{background:var(--acc);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+h3{font-size:15px;color:var(--mut);margin:20px 0 6px;font-weight:600}
+.mode{display:inline-block;font-size:12px;background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px}
+.again{margin-top:8px}
+.newbar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ff6b4a,#ff8f4a);color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.newbar div{flex:1;font-size:15px;line-height:1.35}
+.newbar button{background:#fff;color:#e2532f;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px}
+.newtag{display:inline-block;background:var(--acc);color:#fff;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+@media (max-height:700px){.zh{font-size:40px}.sz{font-size:20px}.ctrl button{width:60px;height:60px}.ctrl button.big{width:80px;height:80px}}
+</style>
+</head>
+<body>
+<header><h1>📘 실전 중국어 <span id="modeTag"></span></h1><small id="today"></small></header>
+
+<!-- 학습/복습 플레이어 -->
+<section id="v-play" class="on">
+  <div class="newbar" id="newBar" style="display:none"><div id="newTxt"></div><button id="newGet">받기</button></div>
+  <select id="packSel"></select>
+  <div id="playerBox">
+    <div class="card" id="cardBox">
+      <span class="chip" id="cCat"></span>
+      <div class="tap" id="tWord"><span class="st">★</span>
+        <div class="zh" id="cZh"></div><div class="py" id="cPy"></div><div class="ko" id="cKo"></div>
+      </div>
+      <div style="border-top:1px dashed var(--line);margin:10px 0"></div>
+      <div class="tap" id="tSent"><span class="st">★</span>
+        <div class="sz" id="cSz"></div><div class="sp" id="cSp"></div><div class="sk" id="cSk"></div>
+      </div>
+      <button class="btn wide again" id="againBtn" style="display:none">🔁 아직 헷갈려요 (내일 다시)</button>
+    </div>
+    <div class="hint" id="hint">단어·문장을 누르면 ★ 내일 복습에 추가돼요</div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="pos"></span><span id="remain"></span></div>
+    <div class="ctrl">
+      <button id="bPrev" aria-label="이전">⏮</button>
+      <button id="bPlay" class="big" aria-label="재생">▶</button>
+      <button id="bNext" aria-label="다음">⏭</button>
+    </div>
+  </div>
+  <div class="empty" id="noPack" style="display:none">아직 학습팩이 없어요.<br>아래 <b>팩</b> 탭에서 주간 zip 파일을 추가하세요.</div>
+</section>
+
+<!-- 목록 -->
+<section id="v-list"><div id="listBox"></div></section>
+
+<!-- 복습 -->
+<section id="v-review">
+  <div class="card">
+    <div style="font-size:15px;color:var(--mut)">오늘 복습할 항목</div>
+    <div style="font-size:44px;font-weight:700" id="dueCnt">0</div>
+    <div style="color:var(--mut);font-size:14px" id="dueSub"></div>
+    <button class="btn pri wide" id="startReview" style="margin-top:14px">▶ 복습 재생 시작</button>
+  </div>
+  <div class="hint">복습이 끝까지 재생되면 다음 복습일이 자동으로 늘어나요 (1→2→4→7→15→30일).<br>헷갈리면 재생 중 「아직 헷갈려요」를 누르세요.</div>
+  <h3>복습 목록</h3>
+  <div id="revList"></div>
+</section>
+
+<!-- 팩 관리 -->
+<section id="v-packs">
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:6px">주간 학습팩 추가</div>
+    <div style="color:var(--mut);font-size:14px;margin-bottom:12px">매주 받은 <b>.zip</b> 파일을 선택하세요. 여러 개를 한번에 선택해도 됩니다. 한 번 추가하면 인터넷 없이도 재생돼요.</div>
+    <label class="btn pri wide" style="display:block;text-align:center">📦 zip 파일 선택<input type="file" id="fileIn" accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream" multiple hidden></label>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600">🆕 온라인 새 팩</div><button class="sbtn" id="chkBtn">새로고침</button></div>
+    <div style="color:var(--mut);font-size:13px;margin:4px 0 8px">매일 저녁 새 팩이 올라와요. 중국에서는 VPN을 켜야 받아질 수 있어요.</div>
+    <div id="remoteList"><div class="hint">확인 중…</div></div>
+  </div>
+  <h3>설치된 팩</h3>
+  <div id="packList"></div>
+  <h3>백업</h3>
+  <div style="display:flex;gap:10px">
+    <button class="btn" id="expBtn" style="flex:1">복습기록 내보내기</button>
+    <label class="btn" style="flex:1;text-align:center">가져오기<input type="file" id="impIn" accept=".json,application/json,text/plain,application/octet-stream" hidden></label>
+  </div>
+</section>
+
+<!-- 설정 -->
+<section id="v-set">
+  <div class="setrow"><label>재생 속도</label><div class="seg" data-k="rate" data-v="0.8,0.9,1,1.1,1.2"></div></div>
+  <div class="setrow"><label>중국어 반복 횟수</label><div class="seg" data-k="zhRep" data-v="1,2,3"></div></div>
+  <div class="setrow"><label>반복 사이 쉼<small>중국어를 따라 말할 시간</small></label><div class="seg" data-k="gapRep" data-v="0.5,1,2,3"></div></div>
+  <div class="setrow"><label>다음 단어로 넘어가기 전 쉼</label><div class="seg" data-k="gapItem" data-v="1,2,3,5"></div></div>
+  <div class="setrow"><label>한국어 뜻 읽기<small>끄면 중국어만 들어요</small></label><div class="seg" data-k="ko" data-v="1,0" data-l="켜기,끄기"></div></div>
+  <div class="setrow"><label>예문 읽기</label><div class="seg" data-k="sent" data-v="1,0" data-l="켜기,끄기"></div></div>
+  <div class="setrow"><label>순서</label><div class="seg" data-k="shuffle" data-v="0,1" data-l="순서대로,섞기"></div></div>
+  <div class="setrow"><label>끝나면 처음부터 반복</label><div class="seg" data-k="loop" data-v="1,0" data-l="켜기,끄기"></div></div>
+  <div class="setrow"><label>화면 켜두기<small>화면 보면서 공부할 때</small></label><div class="seg" data-k="wake" data-v="0,1" data-l="끄기,켜기"></div></div>
+  <p class="hint" style="margin-top:20px">이어폰·잠금화면의 ⏮ ⏭ 버튼으로 이전·다음 단어 이동이 됩니다.</p>
+</section>
+
+<nav>
+  <button data-v="play" class="on"><b>🎧</b>학습</button>
+  <button data-v="list"><b>📋</b>목록</button>
+  <button data-v="review"><b>🔁</b>복습<span class="badge" id="navBadge" style="display:none"></span></button>
+  <button data-v="packs"><b>📦</b>팩<span class="badge" id="packBadge" style="display:none"></span></button>
+  <button data-v="set"><b>⚙️</b>설정</button>
+</nav>
+<div class="toast" id="toast"></div>
+<audio id="au" preload="auto"></audio>
+
+<script src="fflate.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const au = $('#au');
+const INTERVALS = [1, 2, 4, 7, 15, 30];
+
+/* ---------- 날짜 ---------- */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = () => ymd(new Date());
+const addDays = n => { const d = new Date(); d.setDate(d.getDate()+n); return ymd(d); };
+
+/* ---------- 저장소 ---------- */
+const LS = {
+  get(k, def){ try{ const v = localStorage.getItem(k); return v==null?def:JSON.parse(v);}catch(e){return def;} },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+const DEF = {rate:1, zhRep:2, gapRep:1, gapItem:2, ko:1, sent:1, shuffle:0, loop:1, wake:0};
+let S = Object.assign({}, DEF, LS.get('settings', {}));
+let R = LS.get('review', {});          // key -> {p,i,t:'w'|'s',due,stage,added}
+const saveR = () => { LS.set('review', R); refreshBadge(); };
+
+let db;
+function openDB(){
+  return new Promise((ok, no) => {
+    const r = indexedDB.open('zh-car', 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('packs', {keyPath:'id'}); d.createObjectStore('audio'); };
+    r.onsuccess = () => ok(db = r.result); r.onerror = () => no(r.error);
+  });
+}
+const tx = (st, mode='readonly') => db.transaction(st, mode);
+const reqP = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const allPacks = () => reqP(tx('packs').objectStore('packs').getAll());
+
+let PACKS = {};   // id -> pack
+const audioCache = {}; // packId -> {name: Blob}
+async function loadAudio(pid){
+  if (audioCache[pid]) return audioCache[pid];
+  const st = tx('audio').objectStore('audio');
+  const range = IDBKeyRange.bound(pid + '/', pid + '/\uffff');
+  const keys = await reqP(st.getAllKeys(range));
+  const vals = await reqP(tx('audio').objectStore('audio').getAll(range));
+  const m = {}; keys.forEach((k, i) => m[k.slice(pid.length + 1)] = vals[i]);
+  return audioCache[pid] = m;
+}
+
+/* ---------- 팩 가져오기 ---------- */
+async function importZip(file){
+  const files = fflate.unzipSync(new Uint8Array(await file.arrayBuffer()));
+  const pj = Object.keys(files).find(k => k.endsWith('pack.json') && !k.includes('__MACOSX'));
+  if (!pj) throw new Error('pack.json 이 없는 zip 입니다');
+  const base = pj.slice(0, -'pack.json'.length);
+  const pack = JSON.parse(fflate.strFromU8(files[pj]));
+  if (!pack.id || !Array.isArray(pack.items)) throw new Error('잘못된 팩 형식');
+  pack.installed = Date.now();
+  const t = tx(['packs','audio'], 'readwrite');
+  // 기존 같은 팩의 오디오 삭제 후 저장(업데이트)
+  t.objectStore('audio').delete(IDBKeyRange.bound(pack.id + '/', pack.id + '/\uffff'));
+  for (const k in files){
+    if (k.startsWith(base + 'audio/') && k.endsWith('.mp3'))
+      t.objectStore('audio').put(new Blob([files[k]], {type:'audio/mpeg'}), pack.id + '/' + k.slice((base + 'audio/').length));
+  }
+  t.objectStore('packs').put(pack);
+  await new Promise((ok, no) => { t.oncomplete = ok; t.onerror = () => no(t.error); });
+  delete audioCache[pack.id];
+  return pack;
+}
+async function deletePack(id){
+  const t = tx(['packs','audio'], 'readwrite');
+  t.objectStore('packs').delete(id);
+  t.objectStore('audio').delete(IDBKeyRange.bound(id + '/', id + '/\uffff'));
+  await new Promise(ok => t.oncomplete = ok);
+  delete audioCache[id];
+}
+
+/* ---------- 재생목록 만들기 (mp3 이어붙이기) ---------- */
+// entries: [{p:packId, it:item, parts:['w','s']}]
+let PL = null; // {url, cues:[{start,end,p,it,parts,segs:[{t,kind}]}], dur, mode}
+async function buildPlaylist(entries, mode){
+  const parts = []; const cues = []; let t = 0;
+  for (const e of entries){
+    const A = await loadAudio(e.p); const D = PACKS[e.p].audio || {};
+    const sil = A['silence.mp3'], sd = D['silence.mp3'] || 0.25;
+    const add = n => { if (!A[n]) return false; parts.push(A[n]); t += D[n] || 0; return true; };
+    const gap = sec => { for (let k = 0; k < Math.round(sec / sd); k++){ parts.push(sil); t += sd; } };
+    const cue = {start:t, p:e.p, it:e.it, parts:e.parts, segs:[]};
+    e.parts.forEach((ptype, pi) => {
+      const zh = `${e.it.id}_${ptype}.mp3`, ko = `${e.it.id}_${ptype}k.mp3`;
+      cue.segs.push({t, kind:ptype});
+      for (let r = 0; r < S.zhRep; r++){ add(zh); gap(r < S.zhRep - 1 ? S.gapRep : 0.75); }
+      if (S.ko){ add(ko); }
+      if (pi < e.parts.length - 1) gap(1.25);
+    });
+    gap(S.gapItem);
+    cue.end = t; cues.push(cue);
+  }
+  if (PL && PL.url) URL.revokeObjectURL(PL.url);
+  PL = {url: URL.createObjectURL(new Blob(parts, {type:'audio/mpeg'})), cues, dur:t, mode, idx:-1, done:new Set()};
+  au.src = PL.url; au.playbackRate = S.rate; au.defaultPlaybackRate = S.rate;
+}
+
+/* ---------- 학습 모드 ---------- */
+let curPack = LS.get('curPack', null);
+function studyEntries(pid){
+  const ids = pid === '*' ? Object.keys(PACKS) : [pid];
+  let es = [];
+  ids.forEach(id => (PACKS[id]?.items || []).forEach(it => es.push({p:id, it, parts: S.sent ? ['w','s'] : ['w']})));
+  if (S.shuffle) es = shuffle(es);
+  return es;
+}
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+async function startStudy(autoplay){
+  if (!curPack || (curPack !== '*' && !PACKS[curPack])) curPack = Object.keys(PACKS).sort().pop() || null;
+  if (!curPack){ showPlayer(false); return; }
+  showPlayer(true);
+  const es = studyEntries(curPack);
+  await buildPlaylist(es, 'study');
+  const resume = LS.get('pos', {})[curPack + (S.shuffle ? '#s' : '')] || 0;
+  await seekCue(Math.min(resume, PL.cues.length - 1), false);
+  setModeTag();
+  if (autoplay) play();
+}
+
+/* ---------- 복습 모드 ---------- */
+function dueList(){
+  const t = today();
+  return Object.entries(R).filter(([k, r]) => !r.done && r.due <= t && PACKS[r.p]).sort((a, b) => a[1].due.localeCompare(b[1].due));
+}
+async function startReview(){
+  const due = dueList();
+  if (!due.length){ toast('오늘 복습할 항목이 없어요 👍'); return; }
+  // 같은 항목의 단어/문장 묶기
+  const map = new Map();
+  due.forEach(([k, r]) => {
+    const id = r.p + '|' + r.i;
+    const it = PACKS[r.p].items.find(x => x.id === r.i); if (!it) return;
+    if (!map.has(id)) map.set(id, {p:r.p, it, parts:[], keys:[]});
+    const e = map.get(id); e.parts.push(r.t); e.keys.push(k);
+  });
+  let es = [...map.values()].map(e => ({...e, parts: e.parts.sort()}));
+  if (S.shuffle) es = shuffle(es);
+  await buildPlaylist(es, 'review');
+  PL.cues.forEach((c, i) => c.keys = es[i].keys);
+  go('play'); showPlayer(true); setModeTag();
+  await seekCue(0, false); play();
+}
+function reviewFinished(cue){  // 끝까지 들음 → 다음 단계
+  (cue.keys || []).forEach(k => {
+    const r = R[k]; if (!r || r.lastReview === today()) return;
+    if (cue.again){ r.stage = 0; r.due = addDays(1); }
+    else { r.stage = (r.stage || 0) + 1; if (r.stage >= INTERVALS.length) r.done = true; else r.due = addDays(INTERVALS[r.stage]); }
+    r.lastReview = today();
+  });
+  saveR();
+}
+
+/* ---------- 복습 표시 (별) ---------- */
+const rkey = (p, i, t) => `${p}|${i}|${t}`;
+function toggleMark(p, it, t){
+  const k = rkey(p, it.id, t);
+  if (R[k] && !R[k].done){ delete R[k]; toast('복습에서 뺐어요'); }
+  else { R[k] = {p, i:it.id, t, due:addDays(1), stage:0, added:today()}; toast(t === 'w' ? '★ 단어를 내일 복습에 추가' : '★ 문장을 내일 복습에 추가'); }
+  saveR(); renderCard(); if ($('#v-list').classList.contains('on')) renderList();
+}
+const isMarked = (p, i, t) => !!(R[rkey(p, i, t)] && !R[rkey(p, i, t)].done);
+
+/* ---------- 플레이어 ---------- */
+function showPlayer(has){ $('#playerBox').style.display = has ? '' : 'none'; $('#noPack').style.display = has ? 'none' : ''; }
+function cueAt(t){ const c = PL.cues; let lo = 0, hi = c.length - 1; while (lo < hi){ const m = (lo + hi + 1) >> 1; if (c[m].start <= t + 0.05) lo = m; else hi = m - 1; } return lo; }
+async function seekCue(i, keepPlaying = true){
+  if (!PL || !PL.cues.length) return;
+  i = Math.max(0, Math.min(PL.cues.length - 1, i));
+  if (au.readyState < 1) await new Promise(ok => au.addEventListener('loadedmetadata', ok, {once:true}));
+  au.currentTime = PL.cues[i].start + 0.01;
+  setIdx(i);
+}
+function setIdx(i){
+  if (!PL || i === PL.idx) return;
+  const prev = PL.idx; PL.idx = i;
+  // 복습 모드: 이전 항목을 끝까지 들었으면 단계 올리기
+  if (PL.mode === 'review' && prev >= 0 && i === prev + 1 && !PL.done.has(prev)){ PL.done.add(prev); reviewFinished(PL.cues[prev]); }
+  if (PL.mode === 'study'){ const pos = LS.get('pos', {}); pos[curPack + (S.shuffle ? '#s' : '')] = i; LS.set('pos', pos); logListen(); }
+  renderCard(); mediaMeta();
+}
+function renderCard(){
+  if (!PL || PL.idx < 0) return;
+  const c = PL.cues[PL.idx], it = c.it;
+  $('#cCat').textContent = (it.cat || '') + (curPack === '*' || PL.mode === 'review' ? ' · ' + (PACKS[c.p]?.title || '') : '');
+  $('#cZh').textContent = it.zh; $('#cPy').textContent = it.py; $('#cKo').textContent = it.ko;
+  $('#cSz').textContent = it.ex_zh; $('#cSp').textContent = it.ex_py; $('#cSk').textContent = it.ex_ko;
+  $('#tSent').style.display = c.parts.includes('s') ? '' : 'none';
+  $('#tWord').style.display = c.parts.includes('w') ? '' : 'none';
+  $('#tWord').classList.toggle('marked', isMarked(c.p, it.id, 'w'));
+  $('#tSent').classList.toggle('marked', isMarked(c.p, it.id, 's'));
+  $('#pos').textContent = `${PL.idx + 1} / ${PL.cues.length}`;
+  const rev = PL.mode === 'review';
+  $('#againBtn').style.display = rev ? '' : 'none';
+  $('#againBtn').textContent = c.again ? '✅ 내일 다시 듣기로 표시됨' : '🔁 아직 헷갈려요 (내일 다시)';
+  $('#hint').textContent = rev ? '끝까지 들으면 복습 간격이 늘어나요' : '단어·문장을 누르면 ★ 내일 복습에 추가돼요';
+}
+function tick(){
+  if (!PL || !PL.cues.length) return;
+  const t = au.currentTime, i = cueAt(t);
+  setIdx(i);
+  const c = PL.cues[i]; let kind = c.segs[0]?.kind;
+  c.segs.forEach(s => { if (t >= s.t - 0.05) kind = s.kind; });
+  $('#tWord').classList.toggle('speaking', kind === 'w' && !au.paused);
+  $('#tSent').classList.toggle('speaking', kind === 's' && !au.paused);
+  $('#prog').style.width = (t / PL.dur * 100) + '%';
+  const left = Math.max(0, (PL.dur - t) / S.rate);
+  $('#remain').textContent = `남은 시간 ${Math.floor(left / 60)}분 ${String(Math.floor(left % 60)).padStart(2, '0')}초`;
+}
+function play(){ au.play().catch(e => toast('재생을 시작하려면 ▶ 를 눌러주세요')); }
+function setModeTag(){ $('#modeTag').innerHTML = PL?.mode === 'review' ? '<span class="mode">복습 중</span>' : ''; }
+au.addEventListener('timeupdate', tick);
+au.addEventListener('play', () => { $('#bPlay').textContent = '⏸'; wake(true); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+au.addEventListener('pause', () => { $('#bPlay').textContent = '▶'; tick(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+au.addEventListener('ended', async () => {
+  if (PL.mode === 'review'){
+    const last = PL.cues.length - 1;
+    if (!PL.done.has(last)){ PL.done.add(last); reviewFinished(PL.cues[last]); }
+    toast('오늘 복습 완료! 🎉'); refreshReview(); await startStudy(false); return;
+  }
+  if (S.loop){ if (S.shuffle) await startStudy(false); await seekCue(0); play(); }
+});
+$('#bPlay').onclick = () => au.paused ? play() : au.pause();
+$('#bNext').onclick = () => seekCue(PL.idx + 1);
+$('#bPrev').onclick = () => { // 3초 이상 지났으면 현재 항목 처음으로
+  const c = PL.cues[PL.idx]; seekCue(au.currentTime - c.start > 3 ? PL.idx : PL.idx - 1);
+};
+$('#tWord').onclick = () => { const c = PL.cues[PL.idx]; toggleMark(c.p, c.it, 'w'); };
+$('#tSent').onclick = () => { const c = PL.cues[PL.idx]; toggleMark(c.p, c.it, 's'); };
+$('#againBtn').onclick = () => { const c = PL.cues[PL.idx]; c.again = !c.again; renderCard(); };
+
+// 잠금화면/블루투스 리모컨
+function mediaMeta(){
+  if (!('mediaSession' in navigator) || !PL || PL.idx < 0) return;
+  const c = PL.cues[PL.idx];
+  navigator.mediaSession.metadata = new MediaMetadata({title: `${c.it.zh}  ${c.it.py}`, artist: c.it.ko, album: (PL.mode === 'review' ? '복습 · ' : '') + (PACKS[c.p]?.title || ''), artwork:[{src:'icon-512.png', sizes:'512x512', type:'image/png'}]});
+}
+if ('mediaSession' in navigator){
+  const ms = navigator.mediaSession;
+  ms.setActionHandler('play', play); ms.setActionHandler('pause', () => au.pause());
+  ms.setActionHandler('nexttrack', () => seekCue(PL.idx + 1));
+  ms.setActionHandler('previoustrack', () => seekCue(PL.idx - 1));
+  try { ms.setActionHandler('seekforward', null); ms.setActionHandler('seekbackward', null); } catch(e){}
+}
+let wl = null;
+async function wake(on){ try{ if (on && S.wake && 'wakeLock' in navigator && !wl){ wl = await navigator.wakeLock.request('screen'); wl.onrelease = () => wl = null; } }catch(e){} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !au.paused) wake(true); });
+
+function logListen(){ const h = LS.get('hist', {}); h[today()] = (h[today()] || 0) + 1; LS.set('hist', h); }
+
+/* ---------- 화면: 목록 ---------- */
+function renderList(){
+  if (!PL){ $('#listBox').innerHTML = '<div class="empty">학습팩이 없어요</div>'; return; }
+  const box = $('#listBox'); box.innerHTML = '';
+  const es = PL.mode === 'study' ? PL.cues : [];
+  if (!es.length){ box.innerHTML = '<div class="empty">복습 재생 중에는 학습 탭에서 확인하세요</div>'; return; }
+  es.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = `<div class="main"><div class="w">${esc(c.it.zh)} <span style="font-size:14px;color:var(--acc);font-weight:400">${esc(c.it.py)}</span> <span style="font-size:14px;color:var(--mut);font-weight:400">${esc(c.it.ko)}</span></div><div class="s">${esc(c.it.ex_zh)}</div></div>`;
+    const bw = btn(isMarked(c.p, c.it.id, 'w') ? '★단어' : '☆단어', isMarked(c.p, c.it.id, 'w'), () => toggleMark(c.p, c.it, 'w'));
+    const bs = btn(isMarked(c.p, c.it.id, 's') ? '★문장' : '☆문장', isMarked(c.p, c.it.id, 's'), () => toggleMark(c.p, c.it, 's'));
+    d.querySelector('.main').onclick = () => { go('play'); seekCue(i); play(); };
+    d.append(bw, bs); box.append(d);
+  });
+}
+function btn(txt, on, fn){ const b = document.createElement('button'); b.className = 'sbtn' + (on ? ' on' : ''); b.textContent = txt; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 화면: 복습 ---------- */
+function refreshBadge(){ const n = dueList().length; const b = $('#navBadge'); b.textContent = n; b.style.display = n ? '' : 'none'; }
+function refreshReview(){
+  const due = dueList(); $('#dueCnt').textContent = due.length;
+  const all = Object.values(R).filter(r => PACKS[r.p]);
+  const later = all.filter(r => !r.done && r.due > today()).length, mastered = all.filter(r => r.done).length;
+  $('#dueSub').textContent = `예정 ${later}개 · 완료 ${mastered}개`;
+  const box = $('#revList'); box.innerHTML = '';
+  const rows = Object.entries(R).filter(([k, r]) => PACKS[r.p]).sort((a, b) => (a[1].done - b[1].done) || a[1].due.localeCompare(b[1].due));
+  if (!rows.length){ box.innerHTML = '<div class="empty">학습 중 단어나 문장을 누르면<br>여기에 쌓여요</div>'; }
+  rows.forEach(([k, r]) => {
+    const it = PACKS[r.p].items.find(x => x.id === r.i); if (!it) return;
+    const d = document.createElement('div'); d.className = 'row';
+    const when = r.done ? '✅ 완료' : (r.due <= today() ? '🔴 오늘' : r.due.slice(5).replace('-', '/'));
+    d.innerHTML = `<div class="main"><div class="${r.t === 'w' ? 'w' : ''}" style="${r.t === 's' ? 'font-size:16px' : ''}">${esc(r.t === 'w' ? it.zh + ' · ' + it.ko : it.ex_zh)}</div><div class="s">${r.t === 'w' ? '단어' : '문장 · ' + esc(it.ex_ko)}</div></div><span class="s" style="color:var(--mut);font-size:13px">${when}</span>`;
+    d.append(btn('삭제', false, () => { delete R[k]; saveR(); refreshReview(); }));
+    box.append(d);
+  });
+  refreshBadge();
+}
+$('#startReview').onclick = startReview;
+
+/* ---------- 화면: 팩 ---------- */
+function renderPacks(){
+  const sel = $('#packSel'); sel.innerHTML = '';
+  const ids = Object.keys(PACKS).sort().reverse();
+  ids.forEach(id => sel.add(new Option(`${PACKS[id].title} (${PACKS[id].items.length})`, id)));
+  if (ids.length > 1) sel.add(new Option(`📚 전체 팩 (${ids.reduce((s, id) => s + PACKS[id].items.length, 0)})`, '*'));
+  sel.value = curPack || ''; sel.style.display = ids.length ? '' : 'none';
+  const box = $('#packList'); box.innerHTML = ids.length ? '' : '<div class="empty">설치된 팩이 없어요</div>';
+  ids.forEach(id => {
+    const d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = `<div class="main"><div style="font-weight:600">${esc(PACKS[id].title)}</div><div class="s">${PACKS[id].items.length}개 항목 · ${esc(id)}</div></div>`;
+    d.append(btn('삭제', false, async () => { if (!confirm(`'${PACKS[id].title}' 팩을 삭제할까요?`)) return; await deletePack(id); delete PACKS[id]; LS.set('dismissed', [...new Set([...LS.get('dismissed', []), id])]); renderRemote(); if (curPack === id) curPack = null; renderPacks(); refreshReview(); startStudy(false); }));
+    box.append(d);
+  });
+}
+$('#packSel').onchange = e => { curPack = e.target.value; LS.set('curPack', curPack); startStudy(false); };
+$('#fileIn').onchange = async e => {
+  let last;
+  for (const f of e.target.files){
+    try { const p = await importZip(f); PACKS[p.id] = p; last = p.id; toast(`✅ '${p.title}' 추가 완료`); }
+    catch(err){ alert(`${f.name}: ${err.message}`); }
+  }
+  e.target.value = '';
+  if (last){ curPack = last; LS.set('curPack', last); renderPacks(); refreshReview(); await startStudy(false); }
+};
+const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+$('#expBtn').onclick = async () => {
+  const name = `중국어복습_${today()}.json`, data = JSON.stringify({review:R, settings:S, hist:LS.get('hist', {})});
+  if (NATIVE){  // 앱: 파일 저장 후 공유(카톡 나에게 보내기 등)
+    try {
+      const r = await Capacitor.nativePromise('Filesystem', 'writeFile', {path:name, data, directory:'CACHE', encoding:'utf8'});
+      await Capacitor.nativePromise('Share', 'share', {title:name, files:[r.uri]});
+    } catch(e){ if (!/cancel/i.test(e.message || '')) alert('내보내기 실패: ' + e.message); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+  a.download = name; a.click();
+};
+$('#impIn').onchange = async e => {
+  try { const d = JSON.parse(await e.target.files[0].text()); if (d.review){ R = d.review; saveR(); } if (d.hist) LS.set('hist', d.hist); refreshReview(); toast('가져오기 완료'); }
+  catch(err){ alert('파일을 읽을 수 없어요'); }
+  e.target.value = '';
+};
+
+/* ---------- 온라인 새 팩 ---------- */
+const REMOTE = 'https://raw.githubusercontent.com/hgch0405-cyber/zh-study-packs/packs/';
+let REM = [];   // index.json 의 packs
+async function checkRemote(manual){
+  try {
+    const r = await fetch(REMOTE + 'index.json?t=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    REM = (await r.json()).packs || [];
+    LS.set('remoteCache', REM);
+  } catch(e){
+    REM = LS.get('remoteCache', []);
+    if (manual) toast('새 팩 확인 실패 · 인터넷/VPN 확인');
+  }
+  renderRemote();
+}
+function newPacks(){  // 아직 설치 안 했고, 설치된 팩보다 새로운 것
+  const seen = new Set(LS.get('dismissed', []));
+  return REM.filter(p => !PACKS[p.id] && !seen.has(p.id));
+}
+function renderRemote(){
+  const box = $('#remoteList'); box.innerHTML = '';
+  if (!REM.length) box.innerHTML = '<div class="hint">아직 올라온 팩이 없어요</div>';
+  [...REM].reverse().forEach(p => {
+    const d = document.createElement('div'); d.className = 'row';
+    const isNew = newPacks().some(x => x.id === p.id);
+    d.innerHTML = `<div class="main"><div style="font-weight:600">${esc(p.title)}${isNew ? '<span class="newtag">NEW</span>' : ''}</div><div class="s">${p.items}개 · 약 ${p.minutes}분 · ${esc((p.date || '').slice(5).replace('-', '/'))}</div></div>`;
+    d.append(PACKS[p.id] ? Object.assign(document.createElement('span'), {className:'s', textContent:'설치됨', style:'color:var(--ok);font-size:13px'})
+                         : btn('받기', true, () => getRemote([p])));
+    box.append(d);
+  });
+  const nw = newPacks();
+  const b = $('#packBadge'); b.textContent = 'N'; b.style.display = nw.length ? '' : 'none';
+  const bar = $('#newBar');
+  if (nw.length){
+    const last = nw[nw.length - 1];
+    $('#newTxt').innerHTML = `<b>새 팩이 나왔어요!</b><br>${esc(last.title)}${nw.length > 1 ? ` 외 ${nw.length - 1}개` : ''}`;
+    $('#newGet').textContent = nw.length > 1 ? `${nw.length}개 받기` : '받기';
+    bar.style.display = '';
+  } else bar.style.display = 'none';
+}
+let getting = false;
+async function getRemote(list){
+  if (getting) return; getting = true;
+  let last;
+  try {
+    for (const p of list){
+      toast(`⬇️ ${p.title} 받는 중…`);
+      const r = await fetch(REMOTE + p.file + '?t=' + (p.date || ''));
+      if (!r.ok) throw new Error('다운로드 실패 ' + r.status);
+      const pk = await importZip(await r.blob()); PACKS[pk.id] = pk; last = pk.id;
+    }
+    toast('✅ 새 팩 설치 완료');
+  } catch(e){ alert('새 팩을 받지 못했어요.\n인터넷(또는 VPN)을 확인해 주세요.\n' + e.message); }
+  getting = false;
+  renderPacks(); renderRemote(); refreshReview();
+  if (last && au.paused){ curPack = last; LS.set('curPack', last); renderPacks(); await startStudy(false); go('play'); }
+}
+$('#newGet').onclick = () => getRemote(newPacks());
+$('#chkBtn').onclick = () => checkRemote(true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (window._lastChk || 0) > 30 * 60e3){ window._lastChk = Date.now(); checkRemote(false); } });
+
+/* ---------- 화면: 설정 ---------- */
+document.querySelectorAll('.seg').forEach(seg => {
+  const k = seg.dataset.k, vs = seg.dataset.v.split(','), ls = (seg.dataset.l || seg.dataset.v).split(',');
+  vs.forEach((v, i) => {
+    const b = document.createElement('button'); b.textContent = ls[i] + (k === 'rate' ? 'x' : (k.startsWith('gap') ? '초' : (k === 'zhRep' ? '번' : '')));
+    b.onclick = async () => {
+      S[k] = +v; LS.set('settings', S); paintSeg();
+      if (k === 'rate'){ au.playbackRate = S.rate; au.defaultPlaybackRate = S.rate; return; }
+      if (k === 'wake' || k === 'loop') return;
+      if (PL?.mode === 'study'){ const was = !au.paused; await startStudy(was); }
+    };
+    seg.append(b);
+  });
+});
+function paintSeg(){ document.querySelectorAll('.seg').forEach(seg => [...seg.children].forEach((b, i) => b.classList.toggle('on', +seg.dataset.v.split(',')[i] === S[seg.dataset.k]))); }
+
+/* ---------- 탭 ---------- */
+function go(v){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'list') renderList(); if (v === 'review') refreshReview(); if (v === 'packs'){ renderPacks(); renderRemote(); }
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
+
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+
+/* ---------- 시작 ---------- */
+(async () => {
+  $('#today').textContent = new Date().toLocaleDateString('ko-KR', {month:'long', day:'numeric', weekday:'short'});
+  paintSeg();
+  await openDB();
+  (await allPacks()).forEach(p => PACKS[p.id] = p);
+  if (!Object.keys(PACKS).length && !LS.get('starterDone', false)){  // 첫 실행: 내장 1주차 팩 설치
+    try { const r = await fetch('starter.zip'); if (r.ok){ const p = await importZip(await r.blob()); PACKS[p.id] = p; } } catch(e){}
+    LS.set('starterDone', true);
+  }
+  if (navigator.storage?.persist) navigator.storage.persist();
+  renderPacks(); refreshReview();
+  await startStudy(false);
+  window._lastChk = Date.now(); checkRemote(false);
+  if (!NATIVE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>
