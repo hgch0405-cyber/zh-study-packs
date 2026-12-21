@@ -70,6 +70,12 @@ h3{font-size:15px;color:var(--mut);margin:20px 0 6px;font-weight:600}
 .newbar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ff6b4a,#ff8f4a);color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px}
 .newbar div{flex:1;font-size:15px;line-height:1.35}
 .newbar button{background:#fff;color:#e2532f;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px}
+.dl{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:8;background:#1f2630;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px #000a}
+.dl .t{font-size:15px;font-weight:600;margin-bottom:4px}
+.dl .m{font-size:13px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.dl .bar{height:8px}
+.dl .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.dl.err{border-color:#e5484d}
 .newtag{display:inline-block;background:var(--acc);color:#fff;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 @media (max-height:700px){.zh{font-size:40px}.sz{font-size:20px}.ctrl button{width:60px;height:60px}.ctrl button.big{width:80px;height:80px}}
 </style>
@@ -130,7 +136,7 @@ h3{font-size:15px;color:var(--mut);margin:20px 0 6px;font-weight:600}
   </div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600">🆕 온라인 새 팩</div><button class="sbtn" id="chkBtn">새로고침</button></div>
-    <div style="color:var(--mut);font-size:13px;margin:4px 0 8px">매일 저녁 새 팩이 올라와요. 중국에서는 VPN을 켜야 받아질 수 있어요.</div>
+    <div style="color:var(--mut);font-size:13px;margin:4px 0 8px">매일 저녁 새 팩이 올라와요. GitHub가 안 되면 자동으로 미러 서버를 시도해요.</div><div class="hint" id="chkState" style="text-align:left"></div>
     <div id="remoteList"><div class="hint">확인 중…</div></div>
   </div>
   <h3>설치된 팩</h3>
@@ -164,6 +170,7 @@ h3{font-size:15px;color:var(--mut);margin:20px 0 6px;font-weight:600}
   <button data-v="set"><b>⚙️</b>설정</button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="dl" id="dl" style="display:none"><div class="t" id="dlT"></div><div class="m" id="dlM"></div><div class="bar"><i id="dlBar"></i></div><div class="acts" id="dlA"></div></div>
 <audio id="au" preload="auto"></audio>
 
 <script src="fflate.js"></script>
@@ -506,21 +513,65 @@ $('#impIn').onchange = async e => {
 };
 
 /* ---------- 온라인 새 팩 ---------- */
-const REMOTE = 'https://raw.githubusercontent.com/hgch0405-cyber/zh-study-packs/packs/';
+const SOURCES = [
+  {name:'GitHub',            base:'https://raw.githubusercontent.com/hgch0405-cyber/zh-study-packs/packs/'},
+  {name:'미러 서버(jsDelivr)', base:'https://cdn.jsdelivr.net/gh/hgch0405-cyber/zh-study-packs@packs/'},
+  {name:'미러 서버 2',        base:'https://fastly.jsdelivr.net/gh/hgch0405-cyber/zh-study-packs@packs/'},
+];
+function sourceOrder(){ const k = LS.get('src', 0); return [SOURCES[k], ...SOURCES.filter((_, i) => i !== k)]; }
 let REM = [];   // index.json 의 packs
-async function checkRemote(manual){
+let dlCtl = null;
+// 시간 제한 + 진행률이 있는 다운로드. 응답 없음 12초, 중간 멈춤 20초면 다음 서버로.
+async function fetchProgress(url, total, onProg){
+  const ctl = new AbortController(); dlCtl = ctl;
+  let timer = setTimeout(() => ctl.abort('timeout'), 12000);
+  const kick = () => { clearTimeout(timer); timer = setTimeout(() => ctl.abort('stall'), 20000); };
   try {
-    const r = await fetch(REMOTE + 'index.json?t=' + Date.now(), {cache:'no-store'});
-    if (!r.ok) throw new Error(r.status);
-    REM = (await r.json()).packs || [];
+    const r = await fetch(url, {signal: ctl.signal, cache: 'no-store'});
+    if (!r.ok) throw new Error('서버 응답 ' + r.status);
+    kick();
+    const len = +r.headers.get('content-length') || total || 0;
+    if (!r.body || !r.body.getReader){ const bl = await r.blob(); onProg(bl.size, bl.size); return bl; }
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; kick(); onProg(got, len); }
+    return new Blob(parts);
+  } catch(e){
+    if (ctl.signal.aborted) throw new Error(ctl.signal.reason === 'cancel' ? '취소됨' : (ctl.signal.reason === 'stall' ? '다운로드가 멈췄어요' : '응답이 없어요 (연결 안 됨)'));
+    throw new Error(e.message === 'Failed to fetch' ? '연결 실패' : e.message);
+  } finally { clearTimeout(timer); dlCtl = null; }
+}
+async function fetchAny(file, total, onProg, onSrc){
+  const errs = [];
+  for (const src of sourceOrder()){
+    onSrc(src);
+    try { const bl = await fetchProgress(src.base + file, total, onProg); LS.set('src', SOURCES.indexOf(src)); return bl; }
+    catch(e){ errs.push(`${src.name}: ${e.message}`); if (e.message === '취소됨') throw e; }
+  }
+  throw new Error(errs.join('\n'));
+}
+const mb = n => (n / 1048576).toFixed(1);
+function dlShow(t, m, pct, acts, err){
+  const d = $('#dl'); d.style.display = ''; d.classList.toggle('err', !!err);
+  $('#dlT').textContent = t; $('#dlM').textContent = m; $('#dlBar').style.width = (pct || 0) + '%';
+  const a = $('#dlA'); a.innerHTML = ''; (acts || []).forEach(([txt, fn, pri]) => { const b = document.createElement('button'); b.className = 'btn' + (pri ? ' pri' : ''); b.style.cssText = 'padding:8px 14px;font-size:14px'; b.textContent = txt; b.onclick = fn; a.append(b); });
+}
+const dlHide = () => $('#dl').style.display = 'none';
+
+async function checkRemote(manual){
+  const st = $('#chkState'); st.textContent = '🔄 새 팩 확인 중…';
+  try {
+    const bl = await fetchAny('index.json?t=' + Date.now(), 0, () => {}, src => st.textContent = `🔄 ${src.name}에서 확인 중…`);
+    REM = JSON.parse(await bl.text()).packs || [];
     LS.set('remoteCache', REM);
+    st.textContent = `✅ ${new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'})} 확인 완료`;
   } catch(e){
     REM = LS.get('remoteCache', []);
-    if (manual) toast('새 팩 확인 실패 · 인터넷/VPN 확인');
+    st.textContent = '⚠️ 새 팩 확인 실패 — 인터넷 또는 VPN을 확인하세요';
+    if (manual) dlShow('새 팩 확인 실패', '서버에 연결하지 못했어요. VPN을 켜고 다시 시도해 보세요.\n' + e.message, 0, [['닫기', dlHide], ['다시 시도', () => { dlHide(); checkRemote(true); }, true]], true);
   }
   renderRemote();
 }
-function newPacks(){  // 아직 설치 안 했고, 설치된 팩보다 새로운 것
+function newPacks(){  // 아직 설치 안 한 팩 (삭제한 팩 제외)
   const seen = new Set(LS.get('dismissed', []));
   return REM.filter(p => !PACKS[p.id] && !seen.has(p.id));
 }
@@ -530,7 +581,7 @@ function renderRemote(){
   [...REM].reverse().forEach(p => {
     const d = document.createElement('div'); d.className = 'row';
     const isNew = newPacks().some(x => x.id === p.id);
-    d.innerHTML = `<div class="main"><div style="font-weight:600">${esc(p.title)}${isNew ? '<span class="newtag">NEW</span>' : ''}</div><div class="s">${p.items}개 · 약 ${p.minutes}분 · ${esc((p.date || '').slice(5).replace('-', '/'))}</div></div>`;
+    d.innerHTML = `<div class="main"><div style="font-weight:600">${esc(p.title)}${isNew ? '<span class="newtag">NEW</span>' : ''}</div><div class="s">${p.items}개 · 약 ${p.minutes}분 · ${p.size ? mb(p.size) + 'MB · ' : ''}${esc((p.date || '').slice(5).replace('-', '/'))}</div></div>`;
     d.append(PACKS[p.id] ? Object.assign(document.createElement('span'), {className:'s', textContent:'설치됨', style:'color:var(--ok);font-size:13px'})
                          : btn('받기', true, () => getRemote([p])));
     box.append(d);
@@ -547,18 +598,27 @@ function renderRemote(){
 }
 let getting = false;
 async function getRemote(list){
-  if (getting) return; getting = true;
-  let last;
+  if (getting){ $('#dl').style.display = ''; return; }
+  getting = true; let last, i = 0;
   try {
     for (const p of list){
-      toast(`⬇️ ${p.title} 받는 중…`);
-      const r = await fetch(REMOTE + p.file + '?t=' + (p.date || ''));
-      if (!r.ok) throw new Error('다운로드 실패 ' + r.status);
-      const pk = await importZip(await r.blob()); PACKS[pk.id] = pk; last = pk.id;
+      i++;
+      const head = `⬇️ ${p.title}` + (list.length > 1 ? ` (${i}/${list.length})` : '');
+      let srcName = '';
+      dlShow(head, '연결 중…', 0, [['취소', () => dlCtl && dlCtl.abort('cancel')]]);
+      const bl = await fetchAny(p.file + '?v=' + (p.date || ''), p.size,
+        (got, len) => dlShow(head, `${srcName}에서 받는 중 · ${mb(got)} / ${len ? mb(len) : '?'} MB` + (len ? ` (${Math.floor(got / len * 100)}%)` : ''), len ? got / len * 100 : 5, [['취소', () => dlCtl && dlCtl.abort('cancel')]]),
+        src => { srcName = src.name; dlShow(head, `${src.name}에 연결 중…`, 0, [['취소', () => dlCtl && dlCtl.abort('cancel')]]); });
+      dlShow(head, '설치 중… (음성 파일 저장)', 100);
+      const pk = await importZip(bl); PACKS[pk.id] = pk; last = pk.id;
     }
-    toast('✅ 새 팩 설치 완료');
-  } catch(e){ alert('새 팩을 받지 못했어요.\n인터넷(또는 VPN)을 확인해 주세요.\n' + e.message); }
-  getting = false;
+    dlShow('✅ 설치 완료', list.length > 1 ? `${list.length}개 팩을 설치했어요` : `${list[0].title}`, 100);
+    setTimeout(dlHide, 2500);
+  } catch(e){
+    if (e.message === '취소됨') dlHide();
+    else dlShow('⚠️ 새 팩을 받지 못했어요', '인터넷 또는 VPN을 확인한 뒤 다시 시도해 주세요.\n' + e.message, 0,
+                [['닫기', dlHide], ['다시 시도', () => { dlHide(); getRemote(newPacks().length ? newPacks() : list); }, true]], true);
+  } finally { getting = false; }
   renderPacks(); renderRemote(); refreshReview();
   if (last && au.paused){ curPack = last; LS.set('curPack', last); renderPacks(); await startStudy(false); go('play'); }
 }

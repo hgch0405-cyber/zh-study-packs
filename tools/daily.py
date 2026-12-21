@@ -143,6 +143,20 @@ def publish(zpath, pack):
     sh("git", "add", "-A", cwd=tmp)
     sh("git", "commit", "-qm", f"packs: {pack['id']}", cwd=tmp)
     push(tmp, "HEAD:packs", force=True, url=url)
+    purge_mirror()
+
+
+def purge_mirror():
+    """중국용 미러(jsDelivr)의 index.json 캐시 비우기 (실패해도 무시)."""
+    import urllib.request, ssl
+    ca = "/root/.ccr/ca-bundle.crt"
+    ctx = ssl.create_default_context(cafile=ca) if os.path.exists(ca) else None
+    for f in ("index.json",):
+        try:
+            urllib.request.urlopen(f"https://purge.jsdelivr.net/gh/hgch0405-cyber/zh-study-packs@packs/{f}", timeout=20, context=ctx).read()
+            print("미러 캐시 갱신:", f)
+        except Exception as e:
+            print("미러 캐시 갱신 실패(무시):", e)
 
 
 if __name__ == "__main__":
