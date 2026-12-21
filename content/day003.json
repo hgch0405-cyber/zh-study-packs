@@ -1,0 +1,817 @@
+{
+ "id": "day003",
+ "title": "3일차 · 주문·계약 조건 / 택시·지하철·고속철",
+ "date": "2026-12-21",
+ "items": [
+  {
+   "id": "d003-01",
+   "cat": "주문",
+   "zh": "采购单",
+   "py": "cǎigòudān",
+   "ko": "구매 발주서",
+   "ex_zh": "采购单今天发给你们。",
+   "ex_py": "Cǎigòudān jīntiān fā gěi nǐmen.",
+   "ex_ko": "구매 발주서를 오늘 보내 드릴게요."
+  },
+  {
+   "id": "d003-02",
+   "cat": "계약",
+   "zh": "条款",
+   "py": "tiáokuǎn",
+   "ko": "조항",
+   "ex_zh": "这条条款需要修改一下。",
+   "ex_py": "Zhè tiáo tiáokuǎn xūyào xiūgǎi yíxià.",
+   "ex_ko": "이 조항은 수정이 필요합니다."
+  },
+  {
+   "id": "d003-03",
+   "cat": "계약",
+   "zh": "签字",
+   "py": "qiānzì",
+   "ko": "서명하다",
+   "ex_zh": "请在这里签字盖章。",
+   "ex_py": "Qǐng zài zhèlǐ qiānzì gàizhāng.",
+   "ex_ko": "여기에 서명하고 도장 찍어 주세요."
+  },
+  {
+   "id": "d003-04",
+   "cat": "계약",
+   "zh": "盖章",
+   "py": "gàizhāng",
+   "ko": "도장을 찍다",
+   "ex_zh": "合同盖章后扫描给我。",
+   "ex_py": "Hétong gàizhāng hòu sǎomiáo gěi wǒ.",
+   "ex_ko": "계약서에 도장 찍고 스캔해서 보내 주세요."
+  },
+  {
+   "id": "d003-05",
+   "cat": "계약",
+   "zh": "公章",
+   "py": "gōngzhāng",
+   "ko": "회사 직인",
+   "ex_zh": "这份文件要盖公章。",
+   "ex_py": "Zhè fèn wénjiàn yào gài gōngzhāng.",
+   "ex_ko": "이 서류는 회사 직인을 찍어야 해요."
+  },
+  {
+   "id": "d003-06",
+   "cat": "계약",
+   "zh": "原件",
+   "py": "yuánjiàn",
+   "ko": "원본",
+   "ex_zh": "原件请快递寄过来。",
+   "ex_py": "Yuánjiàn qǐng kuàidì jì guòlái.",
+   "ex_ko": "원본은 택배로 보내 주세요."
+  },
+  {
+   "id": "d003-07",
+   "cat": "계약",
+   "zh": "复印件",
+   "py": "fùyìnjiàn",
+   "ko": "복사본",
+   "ex_zh": "先发复印件就可以。",
+   "ex_py": "Xiān fā fùyìnjiàn jiù kěyǐ.",
+   "ex_ko": "먼저 복사본을 보내면 됩니다."
+  },
+  {
+   "id": "d003-08",
+   "cat": "계약",
+   "zh": "一式两份",
+   "py": "yí shì liǎng fèn",
+   "ko": "두 부 작성",
+   "ex_zh": "合同一式两份，各执一份。",
+   "ex_py": "Hétong yí shì liǎng fèn, gè zhí yí fèn.",
+   "ex_ko": "계약서는 두 부로 각자 한 부씩 보관합니다."
+  },
+  {
+   "id": "d003-09",
+   "cat": "계약",
+   "zh": "生效",
+   "py": "shēngxiào",
+   "ko": "효력 발생",
+   "ex_zh": "合同签字后立即生效。",
+   "ex_py": "Hétong qiānzì hòu lìjí shēngxiào.",
+   "ex_ko": "계약은 서명 즉시 효력이 생깁니다."
+  },
+  {
+   "id": "d003-10",
+   "cat": "계약",
+   "zh": "有效期",
+   "py": "yǒuxiàoqī",
+   "ko": "유효 기간",
+   "ex_zh": "这份合同有效期一年。",
+   "ex_py": "Zhè fèn hétong yǒuxiàoqī yì nián.",
+   "ex_ko": "이 계약의 유효 기간은 1년입니다."
+  },
+  {
+   "id": "d003-11",
+   "cat": "계약",
+   "zh": "违约",
+   "py": "wéiyuē",
+   "ko": "계약 위반",
+   "ex_zh": "延迟交货属于违约。",
+   "ex_py": "Yánchí jiāohuò shǔyú wéiyuē.",
+   "ex_ko": "납품 지연은 계약 위반에 해당합니다."
+  },
+  {
+   "id": "d003-12",
+   "cat": "계약",
+   "zh": "违约金",
+   "py": "wéiyuējīn",
+   "ko": "위약금",
+   "ex_zh": "逾期一天扣百分之一违约金。",
+   "ex_py": "Yúqī yì tiān kòu bǎi fēn zhī yī wéiyuējīn.",
+   "ex_ko": "하루 늦을 때마다 위약금 1%를 공제합니다."
+  },
+  {
+   "id": "d003-13",
+   "cat": "계약",
+   "zh": "逾期",
+   "py": "yúqī",
+   "ko": "기한 초과",
+   "ex_zh": "逾期交货要承担责任。",
+   "ex_py": "Yúqī jiāohuò yào chéngdān zérèn.",
+   "ex_ko": "기한을 넘겨 납품하면 책임져야 합니다."
+  },
+  {
+   "id": "d003-14",
+   "cat": "주문",
+   "zh": "交货",
+   "py": "jiāohuò",
+   "ko": "납품하다",
+   "ex_zh": "月底前必须交货。",
+   "ex_py": "Yuèdǐ qián bìxū jiāohuò.",
+   "ex_ko": "월말 전에 반드시 납품해야 합니다."
+  },
+  {
+   "id": "d003-15",
+   "cat": "주문",
+   "zh": "数量",
+   "py": "shùliàng",
+   "ko": "수량",
+   "ex_zh": "数量请再核对一遍。",
+   "ex_py": "Shùliàng qǐng zài héduì yí biàn.",
+   "ex_ko": "수량을 다시 한번 확인해 주세요."
+  },
+  {
+   "id": "d003-16",
+   "cat": "주문",
+   "zh": "溢短装",
+   "py": "yìduǎnzhuāng",
+   "ko": "과부족 허용",
+   "ex_zh": "数量允许百分之五溢短装。",
+   "ex_py": "Shùliàng yǔnxǔ bǎi fēn zhī wǔ yìduǎnzhuāng.",
+   "ex_ko": "수량은 5% 과부족을 허용합니다."
+  },
+  {
+   "id": "d003-17",
+   "cat": "주문",
+   "zh": "追加",
+   "py": "zhuījiā",
+   "ko": "추가 주문하다",
+   "ex_zh": "客户想追加五千个。",
+   "ex_py": "Kèhù xiǎng zhuījiā wǔqiān gè.",
+   "ex_ko": "고객이 5천 개를 추가하려고 합니다."
+  },
+  {
+   "id": "d003-18",
+   "cat": "주문",
+   "zh": "返单",
+   "py": "fǎndān",
+   "ko": "재주문",
+   "ex_zh": "这是老客户的返单。",
+   "ex_py": "Zhè shì lǎo kèhù de fǎndān.",
+   "ex_ko": "이건 기존 고객의 재주문입니다."
+  },
+  {
+   "id": "d003-19",
+   "cat": "주문",
+   "zh": "首单",
+   "py": "shǒudān",
+   "ko": "첫 주문",
+   "ex_zh": "首单数量可以少一点。",
+   "ex_py": "Shǒudān shùliàng kěyǐ shǎo yìdiǎn.",
+   "ex_ko": "첫 주문은 수량을 좀 적게 해도 됩니다."
+  },
+  {
+   "id": "d003-20",
+   "cat": "주문",
+   "zh": "取消",
+   "py": "qǔxiāo",
+   "ko": "취소하다",
+   "ex_zh": "这个订单客户要取消。",
+   "ex_py": "Zhège dìngdān kèhù yào qǔxiāo.",
+   "ex_ko": "고객이 이 주문을 취소하려고 해요."
+  },
+  {
+   "id": "d003-21",
+   "cat": "주문",
+   "zh": "改单",
+   "py": "gǎidān",
+   "ko": "주문 변경",
+   "ex_zh": "改单要在开工前通知。",
+   "ex_py": "Gǎidān yào zài kāigōng qián tōngzhī.",
+   "ex_ko": "주문 변경은 생산 시작 전에 알려야 합니다."
+  },
+  {
+   "id": "d003-22",
+   "cat": "결제",
+   "zh": "预付款",
+   "py": "yùfùkuǎn",
+   "ko": "선급금",
+   "ex_zh": "预付款是百分之三十。",
+   "ex_py": "Yùfùkuǎn shì bǎi fēn zhī sānshí.",
+   "ex_ko": "선급금은 30%입니다."
+  },
+  {
+   "id": "d003-23",
+   "cat": "결제",
+   "zh": "余款",
+   "py": "yúkuǎn",
+   "ko": "잔금",
+   "ex_zh": "余款见提单复印件支付。",
+   "ex_py": "Yúkuǎn jiàn tídān fùyìnjiàn zhīfù.",
+   "ex_ko": "잔금은 비엘 사본을 보고 지급합니다."
+  },
+  {
+   "id": "d003-24",
+   "cat": "결제",
+   "zh": "信用证",
+   "py": "xìnyòngzhèng",
+   "ko": "신용장",
+   "ex_zh": "这单用信用证付款。",
+   "ex_py": "Zhè dān yòng xìnyòngzhèng fùkuǎn.",
+   "ex_ko": "이 건은 신용장으로 결제합니다."
+  },
+  {
+   "id": "d003-25",
+   "cat": "결제",
+   "zh": "电汇",
+   "py": "diànhuì",
+   "ko": "전신환 송금",
+   "ex_zh": "我们一般用电汇付款。",
+   "ex_py": "Wǒmen yìbān yòng diànhuì fùkuǎn.",
+   "ex_ko": "저희는 보통 전신환으로 송금합니다."
+  },
+  {
+   "id": "d003-26",
+   "cat": "품질",
+   "zh": "保修期",
+   "py": "bǎoxiūqī",
+   "ko": "보증 기간",
+   "ex_zh": "产品保修期是一年。",
+   "ex_py": "Chǎnpǐn bǎoxiūqī shì yì nián.",
+   "ex_ko": "제품 보증 기간은 1년입니다."
+  },
+  {
+   "id": "d003-27",
+   "cat": "품질",
+   "zh": "质保",
+   "py": "zhìbǎo",
+   "ko": "품질 보증",
+   "ex_zh": "质保条款写进合同里。",
+   "ex_py": "Zhìbǎo tiáokuǎn xiě jìn hétong lǐ.",
+   "ex_ko": "품질 보증 조항을 계약서에 넣으세요."
+  },
+  {
+   "id": "d003-28",
+   "cat": "품질",
+   "zh": "验收标准",
+   "py": "yànshōu biāozhǔn",
+   "ko": "검수 기준",
+   "ex_zh": "验收标准按样品执行。",
+   "ex_py": "Yànshōu biāozhǔn àn yàngpǐn zhíxíng.",
+   "ex_ko": "검수 기준은 샘플대로 적용합니다."
+  },
+  {
+   "id": "d003-29",
+   "cat": "계약",
+   "zh": "不可抗力",
+   "py": "bùkěkànglì",
+   "ko": "불가항력",
+   "ex_zh": "台风属于不可抗力。",
+   "ex_py": "Táifēng shǔyú bùkěkànglì.",
+   "ex_ko": "태풍은 불가항력에 해당합니다."
+  },
+  {
+   "id": "d003-30",
+   "cat": "계약",
+   "zh": "争议",
+   "py": "zhēngyì",
+   "ko": "분쟁",
+   "ex_zh": "如有争议，双方协商解决。",
+   "ex_py": "Rú yǒu zhēngyì, shuāngfāng xiéshāng jiějué.",
+   "ex_ko": "분쟁이 있으면 양측이 협의해 해결합니다."
+  },
+  {
+   "id": "d003-31",
+   "cat": "계약",
+   "zh": "仲裁",
+   "py": "zhòngcái",
+   "ko": "중재",
+   "ex_zh": "协商不成可以申请仲裁。",
+   "ex_py": "Xiéshāng bù chéng kěyǐ shēnqǐng zhòngcái.",
+   "ex_ko": "협의가 안 되면 중재를 신청할 수 있습니다."
+  },
+  {
+   "id": "d003-32",
+   "cat": "계약",
+   "zh": "甲方",
+   "py": "jiǎfāng",
+   "ko": "갑",
+   "ex_zh": "甲方负责提供图纸。",
+   "ex_py": "Jiǎfāng fùzé tígōng túzhǐ.",
+   "ex_ko": "갑이 도면 제공을 책임집니다."
+  },
+  {
+   "id": "d003-33",
+   "cat": "계약",
+   "zh": "乙方",
+   "py": "yǐfāng",
+   "ko": "을",
+   "ex_zh": "乙方必须按时保质交货。",
+   "ex_py": "Yǐfāng bìxū ànshí bǎozhì jiāohuò.",
+   "ex_ko": "을은 반드시 기한 내 품질을 지켜 납품합니다."
+  },
+  {
+   "id": "d003-34",
+   "cat": "계약",
+   "zh": "双方",
+   "py": "shuāngfāng",
+   "ko": "양측",
+   "ex_zh": "双方确认后再开始生产。",
+   "ex_py": "Shuāngfāng quèrèn hòu zài kāishǐ shēngchǎn.",
+   "ex_ko": "양측이 확인한 뒤 생산을 시작합니다."
+  },
+  {
+   "id": "d003-35",
+   "cat": "계약",
+   "zh": "补充协议",
+   "py": "bǔchōng xiéyì",
+   "ko": "추가 협약",
+   "ex_zh": "价格变动要签补充协议。",
+   "ex_py": "Jiàgé biàndòng yào qiān bǔchōng xiéyì.",
+   "ex_ko": "가격이 바뀌면 추가 협약을 체결해야 합니다."
+  },
+  {
+   "id": "d003-36",
+   "cat": "계약",
+   "zh": "保密协议",
+   "py": "bǎomì xiéyì",
+   "ko": "비밀 유지 계약",
+   "ex_zh": "设计图需要签保密协议。",
+   "ex_py": "Shèjìtú xūyào qiān bǎomì xiéyì.",
+   "ex_ko": "설계도는 비밀 유지 계약이 필요합니다."
+  },
+  {
+   "id": "d003-37",
+   "cat": "무역",
+   "zh": "独家代理",
+   "py": "dújiā dàilǐ",
+   "ko": "독점 대리",
+   "ex_zh": "我们想做韩国独家代理。",
+   "ex_py": "Wǒmen xiǎng zuò Hánguó dújiā dàilǐ.",
+   "ex_ko": "저희가 한국 독점 대리를 하고 싶습니다."
+  },
+  {
+   "id": "d003-38",
+   "cat": "계약",
+   "zh": "框架协议",
+   "py": "kuàngjià xiéyì",
+   "ko": "기본 계약",
+   "ex_zh": "先签一年的框架协议。",
+   "ex_py": "Xiān qiān yì nián de kuàngjià xiéyì.",
+   "ex_ko": "먼저 1년짜리 기본 계약을 맺읍시다."
+  },
+  {
+   "id": "d003-39",
+   "cat": "무역",
+   "zh": "形式发票",
+   "py": "xíngshì fāpiào",
+   "ko": "견적 송장",
+   "ex_zh": "请先开一份形式发票。",
+   "ex_py": "Qǐng xiān kāi yí fèn xíngshì fāpiào.",
+   "ex_ko": "먼저 견적 송장을 한 부 발행해 주세요."
+  },
+  {
+   "id": "d003-40",
+   "cat": "무역",
+   "zh": "贸易术语",
+   "py": "màoyì shùyǔ",
+   "ko": "무역 조건",
+   "ex_zh": "我们的贸易术语是工厂交货。",
+   "ex_py": "Wǒmen de màoyì shùyǔ shì gōngchǎng jiāohuò.",
+   "ex_ko": "저희 무역 조건은 공장 인도입니다."
+  },
+  {
+   "id": "d003-41",
+   "cat": "주문",
+   "zh": "分批交货",
+   "py": "fēnpī jiāohuò",
+   "ko": "분할 납품",
+   "ex_zh": "这批货可以分批交货吗？",
+   "ex_py": "Zhè pī huò kěyǐ fēnpī jiāohuò ma?",
+   "ex_ko": "이 물량은 나눠서 납품할 수 있나요?"
+  },
+  {
+   "id": "d003-42",
+   "cat": "주문",
+   "zh": "备货",
+   "py": "bèihuò",
+   "ko": "물량 준비",
+   "ex_zh": "工厂已经开始备货了。",
+   "ex_py": "Gōngchǎng yǐjīng kāishǐ bèihuò le.",
+   "ex_ko": "공장에서 이미 물량 준비를 시작했어요."
+  },
+  {
+   "id": "d003-43",
+   "cat": "주문",
+   "zh": "现货",
+   "py": "xiànhuò",
+   "ko": "재고품",
+   "ex_zh": "这款颜色现在有现货吗？",
+   "ex_py": "Zhè kuǎn yánsè xiànzài yǒu xiànhuò ma?",
+   "ex_ko": "이 색상은 지금 재고가 있나요?"
+  },
+  {
+   "id": "d003-44",
+   "cat": "주문",
+   "zh": "定制",
+   "py": "dìngzhì",
+   "ko": "주문 제작",
+   "ex_zh": "外箱可以定制印刷吗？",
+   "ex_py": "Wàixiāng kěyǐ dìngzhì yìnshuā ma?",
+   "ex_ko": "외박스를 주문 제작 인쇄할 수 있나요?"
+  },
+  {
+   "id": "d003-45",
+   "cat": "주문",
+   "zh": "签收",
+   "py": "qiānshōu",
+   "ko": "수령 서명",
+   "ex_zh": "货到后请签收确认。",
+   "ex_py": "Huò dào hòu qǐng qiānshōu quèrèn.",
+   "ex_ko": "물건이 도착하면 수령 확인 서명해 주세요."
+  },
+  {
+   "id": "d003-46",
+   "cat": "계약",
+   "zh": "责任",
+   "py": "zérèn",
+   "ko": "책임",
+   "ex_zh": "质量问题的责任由工厂承担。",
+   "ex_py": "Zhìliàng wèntí de zérèn yóu gōngchǎng chéngdān.",
+   "ex_ko": "품질 문제의 책임은 공장이 집니다."
+  },
+  {
+   "id": "d003-47",
+   "cat": "품질",
+   "zh": "索赔",
+   "py": "suǒpéi",
+   "ko": "클레임 청구",
+   "ex_zh": "收货后三十天内可以索赔。",
+   "ex_py": "Shōuhuò hòu sānshí tiān nèi kěyǐ suǒpéi.",
+   "ex_ko": "수령 후 30일 이내 클레임을 청구할 수 있습니다."
+  },
+  {
+   "id": "d003-48",
+   "cat": "계약",
+   "zh": "续签",
+   "py": "xùqiān",
+   "ko": "계약 갱신",
+   "ex_zh": "明年合同要续签吗？",
+   "ex_py": "Míngnián hétong yào xùqiān ma?",
+   "ex_ko": "내년에 계약을 갱신하시겠어요?"
+  },
+  {
+   "id": "d003-49",
+   "cat": "계약",
+   "zh": "终止",
+   "py": "zhōngzhǐ",
+   "ko": "종료하다",
+   "ex_zh": "我们决定终止这次合作。",
+   "ex_py": "Wǒmen juédìng zhōngzhǐ zhè cì hézuò.",
+   "ex_ko": "저희는 이번 협력을 종료하기로 했습니다."
+  },
+  {
+   "id": "d003-50",
+   "cat": "계약",
+   "zh": "草稿",
+   "py": "cǎogǎo",
+   "ko": "초안",
+   "ex_zh": "合同草稿发你邮箱了。",
+   "ex_py": "Hétong cǎogǎo fā nǐ yóuxiāng le.",
+   "ex_ko": "계약서 초안을 메일로 보냈어요."
+  },
+  {
+   "id": "d003-51",
+   "cat": "계약",
+   "zh": "修改意见",
+   "py": "xiūgǎi yìjiàn",
+   "ko": "수정 의견",
+   "ex_zh": "请把修改意见标红发回。",
+   "ex_py": "Qǐng bǎ xiūgǎi yìjiàn biāohóng fā huí.",
+   "ex_ko": "수정 의견을 빨간색으로 표시해 보내 주세요."
+  },
+  {
+   "id": "d003-52",
+   "cat": "계약",
+   "zh": "定稿",
+   "py": "dìnggǎo",
+   "ko": "최종본 확정",
+   "ex_zh": "合同定稿了就安排签字。",
+   "ex_py": "Hétong dìnggǎo le jiù ānpái qiānzì.",
+   "ex_ko": "계약서가 확정되면 서명을 진행합니다."
+  },
+  {
+   "id": "d003-53",
+   "cat": "교통",
+   "zh": "出租车",
+   "py": "chūzūchē",
+   "ko": "택시",
+   "ex_zh": "门口很难打到出租车。",
+   "ex_py": "Ménkǒu hěn nán dǎdào chūzūchē.",
+   "ex_ko": "입구에서 택시 잡기가 어려워요."
+  },
+  {
+   "id": "d003-54",
+   "cat": "교통",
+   "zh": "滴滴",
+   "py": "Dīdī",
+   "ko": "디디 택시",
+   "ex_zh": "我用滴滴叫了一辆车。",
+   "ex_py": "Wǒ yòng Dīdī jiào le yí liàng chē.",
+   "ex_ko": "디디로 차를 한 대 불렀어요."
+  },
+  {
+   "id": "d003-55",
+   "cat": "교통",
+   "zh": "师傅",
+   "py": "shīfu",
+   "ko": "기사님",
+   "ex_zh": "师傅，麻烦去虹桥火车站。",
+   "ex_py": "Shīfu, máfan qù Hóngqiáo huǒchēzhàn.",
+   "ex_ko": "기사님, 훙차오 기차역으로 가 주세요."
+  },
+  {
+   "id": "d003-56",
+   "cat": "교통",
+   "zh": "打表",
+   "py": "dǎbiǎo",
+   "ko": "미터기를 켜다",
+   "ex_zh": "师傅，麻烦您打一下表。",
+   "ex_py": "Shīfu, máfan nín dǎ yíxià biǎo.",
+   "ex_ko": "기사님, 미터기 좀 켜 주세요."
+  },
+  {
+   "id": "d003-57",
+   "cat": "교통",
+   "zh": "靠边停",
+   "py": "kàobiān tíng",
+   "ko": "길가에 세우다",
+   "ex_zh": "前面路口靠边停就行。",
+   "ex_py": "Qiánmiàn lùkǒu kàobiān tíng jiù xíng.",
+   "ex_ko": "앞 교차로에서 길가에 세워 주시면 돼요."
+  },
+  {
+   "id": "d003-58",
+   "cat": "교통",
+   "zh": "掉头",
+   "py": "diàotóu",
+   "ko": "유턴하다",
+   "ex_zh": "师傅，前面可以掉头吗？",
+   "ex_py": "Shīfu, qiánmiàn kěyǐ diàotóu ma?",
+   "ex_ko": "기사님, 앞에서 유턴할 수 있나요?"
+  },
+  {
+   "id": "d003-59",
+   "cat": "교통",
+   "zh": "后备箱",
+   "py": "hòubèixiāng",
+   "ko": "트렁크",
+   "ex_zh": "帮我开一下后备箱。",
+   "ex_py": "Bāng wǒ kāi yíxià hòubèixiāng.",
+   "ex_ko": "트렁크 좀 열어 주세요."
+  },
+  {
+   "id": "d003-60",
+   "cat": "교통",
+   "zh": "上车点",
+   "py": "shàngchēdiǎn",
+   "ko": "승차 지점",
+   "ex_zh": "我在上车点等你。",
+   "ex_py": "Wǒ zài shàngchēdiǎn děng nǐ.",
+   "ex_ko": "승차 지점에서 기다릴게요."
+  },
+  {
+   "id": "d003-61",
+   "cat": "교통",
+   "zh": "换乘",
+   "py": "huànchéng",
+   "ko": "환승하다",
+   "ex_zh": "在人民广场换乘二号线。",
+   "ex_py": "Zài Rénmín Guǎngchǎng huànchéng èr hào xiàn.",
+   "ex_ko": "인민광장에서 2호선으로 환승하세요."
+  },
+  {
+   "id": "d003-62",
+   "cat": "교통",
+   "zh": "出口",
+   "py": "chūkǒu",
+   "ko": "출구",
+   "ex_zh": "从三号出口出来就到了。",
+   "ex_py": "Cóng sān hào chūkǒu chūlái jiù dào le.",
+   "ex_ko": "3번 출구로 나오면 바로예요."
+  },
+  {
+   "id": "d003-63",
+   "cat": "교통",
+   "zh": "末班车",
+   "py": "mòbānchē",
+   "ko": "막차",
+   "ex_zh": "地铁末班车是几点？",
+   "ex_py": "Dìtiě mòbānchē shì jǐ diǎn?",
+   "ex_ko": "지하철 막차는 몇 시예요?"
+  },
+  {
+   "id": "d003-64",
+   "cat": "교통",
+   "zh": "首班车",
+   "py": "shǒubānchē",
+   "ko": "첫차",
+   "ex_zh": "首班车早上六点发车。",
+   "ex_py": "Shǒubānchē zǎoshang liù diǎn fāchē.",
+   "ex_ko": "첫차는 아침 6시에 출발해요."
+  },
+  {
+   "id": "d003-65",
+   "cat": "교통",
+   "zh": "安检",
+   "py": "ānjiǎn",
+   "ko": "보안 검사",
+   "ex_zh": "进站前要先过安检。",
+   "ex_py": "Jìn zhàn qián yào xiān guò ānjiǎn.",
+   "ex_ko": "역에 들어가기 전에 보안 검사를 받아야 해요."
+  },
+  {
+   "id": "d003-66",
+   "cat": "교통",
+   "zh": "刷卡",
+   "py": "shuākǎ",
+   "ko": "카드를 찍다",
+   "ex_zh": "地铁可以刷卡也可以扫码。",
+   "ex_py": "Dìtiě kěyǐ shuākǎ yě kěyǐ sǎomǎ.",
+   "ex_ko": "지하철은 카드도 되고 큐알코드도 돼요."
+  },
+  {
+   "id": "d003-67",
+   "cat": "교통",
+   "zh": "坐过站",
+   "py": "zuò guò zhàn",
+   "ko": "역을 지나치다",
+   "ex_zh": "我刚才不小心坐过站了。",
+   "ex_py": "Wǒ gāngcái bù xiǎoxīn zuò guò zhàn le.",
+   "ex_ko": "방금 실수로 역을 지나쳤어요."
+  },
+  {
+   "id": "d003-68",
+   "cat": "교통",
+   "zh": "高峰期",
+   "py": "gāofēngqī",
+   "ko": "러시아워",
+   "ex_zh": "高峰期地铁特别挤。",
+   "ex_py": "Gāofēngqī dìtiě tèbié jǐ.",
+   "ex_ko": "러시아워에는 지하철이 엄청 붐벼요."
+  },
+  {
+   "id": "d003-69",
+   "cat": "교통",
+   "zh": "车票",
+   "py": "chēpiào",
+   "ko": "차표",
+   "ex_zh": "高铁车票买好了吗？",
+   "ex_py": "Gāotiě chēpiào mǎi hǎo le ma?",
+   "ex_ko": "고속철 표 샀어요?"
+  },
+  {
+   "id": "d003-70",
+   "cat": "교통",
+   "zh": "二等座",
+   "py": "èrděngzuò",
+   "ko": "2등석",
+   "ex_zh": "帮我订两张二等座。",
+   "ex_py": "Bāng wǒ dìng liǎng zhāng èrděngzuò.",
+   "ex_ko": "2등석 두 장 예약해 주세요."
+  },
+  {
+   "id": "d003-71",
+   "cat": "교통",
+   "zh": "一等座",
+   "py": "yīděngzuò",
+   "ko": "1등석",
+   "ex_zh": "一等座比较宽敞安静。",
+   "ex_py": "Yīděngzuò bǐjiào kuānchang ānjìng.",
+   "ex_ko": "1등석은 비교적 넓고 조용해요."
+  },
+  {
+   "id": "d003-72",
+   "cat": "교통",
+   "zh": "靠窗",
+   "py": "kàochuāng",
+   "ko": "창가 자리",
+   "ex_zh": "我想要靠窗的座位。",
+   "ex_py": "Wǒ xiǎng yào kàochuāng de zuòwèi.",
+   "ex_ko": "창가 자리로 주세요."
+  },
+  {
+   "id": "d003-73",
+   "cat": "교통",
+   "zh": "过道",
+   "py": "guòdào",
+   "ko": "통로 쪽",
+   "ex_zh": "过道的位子进出方便。",
+   "ex_py": "Guòdào de wèizi jìnchū fāngbiàn.",
+   "ex_ko": "통로 자리가 드나들기 편해요."
+  },
+  {
+   "id": "d003-74",
+   "cat": "교통",
+   "zh": "检票口",
+   "py": "jiǎnpiàokǒu",
+   "ko": "개찰구",
+   "ex_zh": "我们在十二号检票口集合。",
+   "ex_py": "Wǒmen zài shí'èr hào jiǎnpiàokǒu jíhé.",
+   "ex_ko": "12번 개찰구에서 모여요."
+  },
+  {
+   "id": "d003-75",
+   "cat": "교통",
+   "zh": "候车室",
+   "py": "hòuchēshì",
+   "ko": "대합실",
+   "ex_zh": "候车室在车站二楼。",
+   "ex_py": "Hòuchēshì zài chēzhàn èr lóu.",
+   "ex_ko": "대합실은 역 2층에 있어요."
+  },
+  {
+   "id": "d003-76",
+   "cat": "교통",
+   "zh": "晚点",
+   "py": "wǎndiǎn",
+   "ko": "연착",
+   "ex_zh": "高铁晚点了二十分钟。",
+   "ex_py": "Gāotiě wǎndiǎn le èrshí fēnzhōng.",
+   "ex_ko": "고속철이 20분 연착됐어요."
+  },
+  {
+   "id": "d003-77",
+   "cat": "교통",
+   "zh": "改签",
+   "py": "gǎiqiān",
+   "ko": "표 변경",
+   "ex_zh": "车票能改签到明天吗？",
+   "ex_py": "Chēpiào néng gǎiqiān dào míngtiān ma?",
+   "ex_ko": "표를 내일로 변경할 수 있나요?"
+  },
+  {
+   "id": "d003-78",
+   "cat": "교통",
+   "zh": "退票",
+   "py": "tuìpiào",
+   "ko": "표 환불",
+   "ex_zh": "开车前退票要手续费。",
+   "ex_py": "Kāichē qián tuìpiào yào shǒuxùfèi.",
+   "ex_ko": "출발 전에 환불하면 수수료가 있어요."
+  },
+  {
+   "id": "d003-79",
+   "cat": "교통",
+   "zh": "护照",
+   "py": "hùzhào",
+   "ko": "여권",
+   "ex_zh": "外国人买票要用护照。",
+   "ex_py": "Wàiguórén mǎi piào yào yòng hùzhào.",
+   "ex_ko": "외국인은 여권으로 표를 사야 해요."
+  },
+  {
+   "id": "d003-80",
+   "cat": "교통",
+   "zh": "车厢",
+   "py": "chēxiāng",
+   "ko": "객차",
+   "ex_zh": "我们在五号车厢上车。",
+   "ex_py": "Wǒmen zài wǔ hào chēxiāng shàngchē.",
+   "ex_ko": "저희는 5호차에서 타요."
+  },
+  {
+   "id": "d003-81",
+   "cat": "교통",
+   "zh": "到站",
+   "py": "dàozhàn",
+   "ko": "역에 도착하다",
+   "ex_zh": "还有两站就到站了。",
+   "ex_py": "Hái yǒu liǎng zhàn jiù dào zhàn le.",
+   "ex_ko": "두 정거장만 더 가면 도착해요."
+  }
+ ]
+}
