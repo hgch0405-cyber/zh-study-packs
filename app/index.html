@@ -155,6 +155,7 @@ h3{font-size:15px;color:var(--mut);margin:20px 0 6px;font-weight:600}
   <div class="setrow"><label>반복 사이 쉼<small>중국어를 따라 말할 시간</small></label><div class="seg" data-k="gapRep" data-v="0.5,1,2,3"></div></div>
   <div class="setrow"><label>다음 단어로 넘어가기 전 쉼</label><div class="seg" data-k="gapItem" data-v="1,2,3,5"></div></div>
   <div class="setrow"><label>한국어 뜻 읽기<small>끄면 중국어만 들어요</small></label><div class="seg" data-k="ko" data-v="1,0" data-l="켜기,끄기"></div></div>
+  <div class="setrow"><label>읽는 순서<small>뜻을 먼저 듣고 중국어를 떠올려 봐요</small></label><div class="seg" data-k="koFirst" data-v="1,0" data-l="뜻 먼저,중국어 먼저"></div></div>
   <div class="setrow"><label>예문 읽기</label><div class="seg" data-k="sent" data-v="1,0" data-l="켜기,끄기"></div></div>
   <div class="setrow"><label>순서</label><div class="seg" data-k="shuffle" data-v="0,1" data-l="순서대로,섞기"></div></div>
   <div class="setrow"><label>끝나면 처음부터 반복</label><div class="seg" data-k="loop" data-v="1,0" data-l="켜기,끄기"></div></div>
@@ -190,7 +191,7 @@ const LS = {
   get(k, def){ try{ const v = localStorage.getItem(k); return v==null?def:JSON.parse(v);}catch(e){return def;} },
   set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
 };
-const DEF = {rate:1, zhRep:2, gapRep:1, gapItem:2, ko:1, sent:1, shuffle:0, loop:1, wake:0};
+const DEF = {rate:1, zhRep:2, gapRep:1, gapItem:2, ko:1, koFirst:1, sent:1, shuffle:0, loop:1, wake:0};
 let S = Object.assign({}, DEF, LS.get('settings', {}));
 let R = LS.get('review', {});          // key -> {p,i,t:'w'|'s',due,stage,added}
 const saveR = () => { LS.set('review', R); refreshBadge(); };
@@ -262,8 +263,9 @@ async function buildPlaylist(entries, mode){
     e.parts.forEach((ptype, pi) => {
       const zh = `${e.it.id}_${ptype}.mp3`, ko = `${e.it.id}_${ptype}k.mp3`;
       cue.segs.push({t, kind:ptype});
-      for (let r = 0; r < S.zhRep; r++){ add(zh); gap(r < S.zhRep - 1 ? S.gapRep : 0.75); }
-      if (S.ko){ add(ko); }
+      if (S.ko && S.koFirst){ add(ko); gap(1.25); }
+      for (let r = 0; r < S.zhRep; r++){ add(zh); if (r < S.zhRep - 1 || !(S.ko && S.koFirst)) gap(r < S.zhRep - 1 ? S.gapRep : 0.75); }
+      if (S.ko && !S.koFirst){ add(ko); }
       if (pi < e.parts.length - 1) gap(1.25);
     });
     gap(S.gapItem);
