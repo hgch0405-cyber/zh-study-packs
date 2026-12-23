@@ -158,7 +158,7 @@ h3{font-size:15px;color:var(--mut);margin:20px 0 6px;font-weight:600}
   <div class="setrow"><label>읽는 순서<small>뜻을 먼저 듣고 중국어를 떠올려 봐요</small></label><div class="seg" data-k="koFirst" data-v="1,0" data-l="뜻 먼저,중국어 먼저"></div></div>
   <div class="setrow"><label>예문 읽기</label><div class="seg" data-k="sent" data-v="1,0" data-l="켜기,끄기"></div></div>
   <div class="setrow"><label>순서</label><div class="seg" data-k="shuffle" data-v="0,1" data-l="순서대로,섞기"></div></div>
-  <div class="setrow"><label>끝나면 처음부터 반복</label><div class="seg" data-k="loop" data-v="1,0" data-l="켜기,끄기"></div></div>
+  <div class="setrow"><label>팩이 끝나면<small>마지막 일차 다음은 1일차로 돌아가요</small></label><div class="seg" data-k="atEnd" data-v="2,1,0" data-l="다음 일차,이 팩 반복,멈춤"></div></div>
   <div class="setrow"><label>화면 켜두기<small>화면 보면서 공부할 때</small></label><div class="seg" data-k="wake" data-v="0,1" data-l="끄기,켜기"></div></div>
   <p class="hint" style="margin-top:20px">이어폰·잠금화면의 ⏮ ⏭ 버튼으로 이전·다음 단어 이동이 됩니다.</p>
 </section>
@@ -191,8 +191,9 @@ const LS = {
   get(k, def){ try{ const v = localStorage.getItem(k); return v==null?def:JSON.parse(v);}catch(e){return def;} },
   set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
 };
-const DEF = {rate:1, zhRep:2, gapRep:1, gapItem:2, ko:1, koFirst:1, sent:1, shuffle:0, loop:1, wake:0};
+const DEF = {rate:1, zhRep:2, gapRep:1, gapItem:2, ko:1, koFirst:1, sent:1, shuffle:0, atEnd:2, wake:0};   // atEnd: 2 다음 일차, 1 이 팩 반복, 0 멈춤
 let S = Object.assign({}, DEF, LS.get('settings', {}));
+if ('loop' in S){ if (!S.loop) S.atEnd = 0; delete S.loop; LS.set('settings', S); }   // 예전 '반복 끄기' 설정 이어받기
 let R = LS.get('review', {});          // key -> {p,i,t:'w'|'s',due,stage,added}
 const saveR = () => { LS.set('review', R); refreshBadge(); };
 
@@ -393,16 +394,33 @@ function setModeTag(){ $('#modeTag').innerHTML = PL?.mode === 'review' ? '<span 
 au.addEventListener('timeupdate', tick);
 au.addEventListener('play', () => { $('#bPlay').textContent = '⏸'; wake(true); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
 au.addEventListener('pause', () => { $('#bPlay').textContent = '▶'; tick(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; });
+// 설치된 팩 중 다음 일차로 (마지막이면 1일차로). 팩이 하나뿐이거나 '전체 팩'이면 false
+async function nextPack(){
+  const ids = Object.keys(PACKS).sort(), i = ids.indexOf(curPack);
+  if (i < 0 || ids.length < 2) return false;
+  const pos = LS.get('pos', {}), id = ids[(i + 1) % ids.length], sfx = S.shuffle ? '#s' : '';
+  pos[curPack + sfx] = 0; pos[id + sfx] = 0; LS.set('pos', pos);   // 둘 다 첫 단어부터
+  curPack = id; LS.set('curPack', id); $('#packSel').value = id;
+  toast(`▶ ${PACKS[id].title}`);
+  await startStudy(true);
+  if ($('#v-list').classList.contains('on')) renderList();
+  return true;
+}
+async function nextItem(){   // ⏭ : 마지막 단어에서 누르면 다음 일차로
+  if (PL.mode === 'study' && S.atEnd === 2 && PL.idx === PL.cues.length - 1 && await nextPack()) return;
+  seekCue(PL.idx + 1);
+}
 au.addEventListener('ended', async () => {
   if (PL.mode === 'review'){
     const last = PL.cues.length - 1;
     if (!PL.done.has(last)){ PL.done.add(last); reviewFinished(PL.cues[last]); }
     toast('오늘 복습 완료! 🎉'); refreshReview(); await startStudy(false); return;
   }
-  if (S.loop){ if (S.shuffle) await startStudy(false); await seekCue(0); play(); }
+  if (S.atEnd === 2 && await nextPack()) return;
+  if (S.atEnd){ if (S.shuffle) await startStudy(false); await seekCue(0); play(); }
 });
 $('#bPlay').onclick = () => au.paused ? play() : au.pause();
-$('#bNext').onclick = () => seekCue(PL.idx + 1);
+$('#bNext').onclick = nextItem;
 $('#bPrev').onclick = () => { // 3초 이상 지났으면 현재 항목 처음으로
   const c = PL.cues[PL.idx]; seekCue(au.currentTime - c.start > 3 ? PL.idx : PL.idx - 1);
 };
@@ -419,7 +437,7 @@ function mediaMeta(){
 if ('mediaSession' in navigator){
   const ms = navigator.mediaSession;
   ms.setActionHandler('play', play); ms.setActionHandler('pause', () => au.pause());
-  ms.setActionHandler('nexttrack', () => seekCue(PL.idx + 1));
+  ms.setActionHandler('nexttrack', nextItem);
   ms.setActionHandler('previoustrack', () => seekCue(PL.idx - 1));
   try { ms.setActionHandler('seekforward', null); ms.setActionHandler('seekbackward', null); } catch(e){}
 }
@@ -636,7 +654,7 @@ document.querySelectorAll('.seg').forEach(seg => {
     b.onclick = async () => {
       S[k] = +v; LS.set('settings', S); paintSeg();
       if (k === 'rate'){ au.playbackRate = S.rate; au.defaultPlaybackRate = S.rate; return; }
-      if (k === 'wake' || k === 'loop') return;
+      if (k === 'wake' || k === 'atEnd') return;
       if (PL?.mode === 'study'){ const was = !au.paused; await startStudy(was); }
     };
     seg.append(b);
