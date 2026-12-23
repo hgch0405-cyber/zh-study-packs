@@ -1,0 +1,827 @@
+{
+ "id": "day005",
+ "title": "5일차 · 생산 관리·납기 / 병원·약국",
+ "date": "2026-12-23",
+ "items": [
+  {
+   "id": "d005-01",
+   "cat": "생산",
+   "zh": "排产",
+   "py": "páichǎn",
+   "ko": "생산 일정 배정",
+   "ex_zh": "这单下周一开始排产。",
+   "ex_py": "Zhè dān xià zhōuyī kāishǐ páichǎn.",
+   "ex_ko": "이 건은 다음 주 월요일부터 생산에 배정합니다."
+  },
+  {
+   "id": "d005-02",
+   "cat": "생산",
+   "zh": "生产计划",
+   "py": "shēngchǎn jìhuà",
+   "ko": "생산 계획",
+   "ex_zh": "请把生产计划表发给我。",
+   "ex_py": "Qǐng bǎ shēngchǎn jìhuàbiǎo fā gěi wǒ.",
+   "ex_ko": "생산 계획표를 보내 주세요."
+  },
+  {
+   "id": "d005-03",
+   "cat": "생산",
+   "zh": "上线",
+   "py": "shàngxiàn",
+   "ko": "라인 투입",
+   "ex_zh": "物料齐了明天上线。",
+   "ex_py": "Wùliào qí le míngtiān shàngxiàn.",
+   "ex_ko": "자재가 다 갖춰져서 내일 라인에 투입해요."
+  },
+  {
+   "id": "d005-04",
+   "cat": "생산",
+   "zh": "物料",
+   "py": "wùliào",
+   "ko": "자재",
+   "ex_zh": "物料什么时候能到齐？",
+   "ex_py": "Wùliào shénme shíhou néng dào qí?",
+   "ex_ko": "자재는 언제 다 들어오나요?"
+  },
+  {
+   "id": "d005-05",
+   "cat": "생산",
+   "zh": "缺料",
+   "py": "quēliào",
+   "ko": "자재 부족",
+   "ex_zh": "因为缺料停了两天。",
+   "ex_py": "Yīnwèi quēliào tíng le liǎng tiān.",
+   "ex_ko": "자재 부족으로 이틀 멈췄어요."
+  },
+  {
+   "id": "d005-06",
+   "cat": "품질",
+   "zh": "来料",
+   "py": "láiliào",
+   "ko": "입고 자재",
+   "ex_zh": "来料检验发现问题了。",
+   "ex_py": "Láiliào jiǎnyàn fāxiàn wèntí le.",
+   "ex_ko": "입고 자재 검사에서 문제가 발견됐어요."
+  },
+  {
+   "id": "d005-07",
+   "cat": "생산",
+   "zh": "供应商",
+   "py": "gōngyìngshāng",
+   "ko": "공급업체",
+   "ex_zh": "这个零件换了供应商。",
+   "ex_py": "Zhège língjiàn huàn le gōngyìngshāng.",
+   "ex_ko": "이 부품은 공급업체를 바꿨어요."
+  },
+  {
+   "id": "d005-08",
+   "cat": "생산",
+   "zh": "零件",
+   "py": "língjiàn",
+   "ko": "부품",
+   "ex_zh": "零件库存还够用吗？",
+   "ex_py": "Língjiàn kùcún hái gòu yòng ma?",
+   "ex_ko": "부품 재고는 아직 충분한가요?"
+  },
+  {
+   "id": "d005-09",
+   "cat": "생산",
+   "zh": "库存",
+   "py": "kùcún",
+   "ko": "재고",
+   "ex_zh": "库存只剩两千个了。",
+   "ex_py": "Kùcún zhǐ shèng liǎngqiān gè le.",
+   "ex_ko": "재고가 2천 개밖에 안 남았어요."
+  },
+  {
+   "id": "d005-10",
+   "cat": "생산",
+   "zh": "半成品",
+   "py": "bànchéngpǐn",
+   "ko": "반제품",
+   "ex_zh": "半成品已经做好一半了。",
+   "ex_py": "Bànchéngpǐn yǐjīng zuò hǎo yíbàn le.",
+   "ex_ko": "반제품은 이미 절반 만들었어요."
+  },
+  {
+   "id": "d005-11",
+   "cat": "생산",
+   "zh": "成品",
+   "py": "chéngpǐn",
+   "ko": "완제품",
+   "ex_zh": "成品今天开始包装。",
+   "ex_py": "Chéngpǐn jīntiān kāishǐ bāozhuāng.",
+   "ex_ko": "완제품은 오늘부터 포장을 시작해요."
+  },
+  {
+   "id": "d005-12",
+   "cat": "생산",
+   "zh": "工序",
+   "py": "gōngxù",
+   "ko": "공정 단계",
+   "ex_zh": "这道工序比较费时间。",
+   "ex_py": "Zhè dào gōngxù bǐjiào fèi shíjiān.",
+   "ex_ko": "이 공정은 시간이 꽤 걸려요."
+  },
+  {
+   "id": "d005-13",
+   "cat": "생산",
+   "zh": "组装",
+   "py": "zǔzhuāng",
+   "ko": "조립",
+   "ex_zh": "组装要再加十个工人。",
+   "ex_py": "Zǔzhuāng yào zài jiā shí ge gōngrén.",
+   "ex_ko": "조립에 작업자 열 명을 더 넣어야 해요."
+  },
+  {
+   "id": "d005-14",
+   "cat": "생산",
+   "zh": "注塑",
+   "py": "zhùsù",
+   "ko": "사출",
+   "ex_zh": "注塑件已经全部做完。",
+   "ex_py": "Zhùsùjiàn yǐjīng quánbù zuò wán.",
+   "ex_ko": "사출품은 이미 전부 끝났어요."
+  },
+  {
+   "id": "d005-15",
+   "cat": "생산",
+   "zh": "喷涂",
+   "py": "pēntú",
+   "ko": "도장",
+   "ex_zh": "喷涂后要晾干一天。",
+   "ex_py": "Pēntú hòu yào liànggān yì tiān.",
+   "ex_ko": "도장 후에 하루 말려야 해요."
+  },
+  {
+   "id": "d005-16",
+   "cat": "생산",
+   "zh": "车间",
+   "py": "chējiān",
+   "ko": "작업장",
+   "ex_zh": "我们去车间看一下。",
+   "ex_py": "Wǒmen qù chējiān kàn yíxià.",
+   "ex_ko": "작업장에 가서 한번 봅시다."
+  },
+  {
+   "id": "d005-17",
+   "cat": "생산",
+   "zh": "厂长",
+   "py": "chǎngzhǎng",
+   "ko": "공장장",
+   "ex_zh": "这件事我跟厂长商量。",
+   "ex_py": "Zhè jiàn shì wǒ gēn chǎngzhǎng shāngliang.",
+   "ex_ko": "이 일은 제가 공장장과 상의할게요."
+  },
+  {
+   "id": "d005-18",
+   "cat": "생산",
+   "zh": "班组长",
+   "py": "bānzǔzhǎng",
+   "ko": "반장",
+   "ex_zh": "班组长负责每天的产量。",
+   "ex_py": "Bānzǔzhǎng fùzé měitiān de chǎnliàng.",
+   "ex_ko": "반장이 매일 생산량을 책임집니다."
+  },
+  {
+   "id": "d005-19",
+   "cat": "생산",
+   "zh": "产量",
+   "py": "chǎnliàng",
+   "ko": "생산량",
+   "ex_zh": "每天产量大概三千个。",
+   "ex_py": "Měitiān chǎnliàng dàgài sānqiān gè.",
+   "ex_ko": "하루 생산량은 대략 3천 개예요."
+  },
+  {
+   "id": "d005-20",
+   "cat": "생산",
+   "zh": "加班",
+   "py": "jiābān",
+   "ko": "야근",
+   "ex_zh": "这周工人都在加班。",
+   "ex_py": "Zhè zhōu gōngrén dōu zài jiābān.",
+   "ex_ko": "이번 주 작업자들이 모두 야근 중이에요."
+  },
+  {
+   "id": "d005-21",
+   "cat": "생산",
+   "zh": "两班倒",
+   "py": "liǎng bān dǎo",
+   "ko": "2교대",
+   "ex_zh": "现在工厂两班倒生产。",
+   "ex_py": "Xiànzài gōngchǎng liǎng bān dǎo shēngchǎn.",
+   "ex_ko": "지금 공장은 2교대로 생산해요."
+  },
+  {
+   "id": "d005-22",
+   "cat": "생산",
+   "zh": "停工",
+   "py": "tínggōng",
+   "ko": "작업 중단",
+   "ex_zh": "停电导致停工一天。",
+   "ex_py": "Tíngdiàn dǎozhì tínggōng yì tiān.",
+   "ex_ko": "정전으로 하루 작업이 멈췄어요."
+  },
+  {
+   "id": "d005-23",
+   "cat": "생산",
+   "zh": "开工",
+   "py": "kāigōng",
+   "ko": "작업 개시",
+   "ex_zh": "春节后初八开工。",
+   "ex_py": "Chūnjié hòu chū bā kāigōng.",
+   "ex_ko": "춘절 지나고 초여드레에 작업을 시작해요."
+  },
+  {
+   "id": "d005-24",
+   "cat": "생산",
+   "zh": "放假",
+   "py": "fàngjià",
+   "ko": "휴무",
+   "ex_zh": "工厂几号开始放假？",
+   "ex_py": "Gōngchǎng jǐ hào kāishǐ fàngjià?",
+   "ex_ko": "공장은 며칠부터 휴무예요?"
+  },
+  {
+   "id": "d005-25",
+   "cat": "납기",
+   "zh": "春节前",
+   "py": "Chūnjié qián",
+   "ko": "춘절 전",
+   "ex_zh": "春节前必须出完货。",
+   "ex_py": "Chūnjié qián bìxū chū wán huò.",
+   "ex_ko": "춘절 전에 반드시 출하를 끝내야 해요."
+  },
+  {
+   "id": "d005-26",
+   "cat": "납기",
+   "zh": "节后",
+   "py": "jié hòu",
+   "ko": "연휴 후",
+   "ex_zh": "剩下的节后再生产。",
+   "ex_py": "Shèngxià de jié hòu zài shēngchǎn.",
+   "ex_ko": "나머지는 연휴 후에 생산합니다."
+  },
+  {
+   "id": "d005-27",
+   "cat": "생산",
+   "zh": "工人",
+   "py": "gōngrén",
+   "ko": "작업자",
+   "ex_zh": "年底工人不好招。",
+   "ex_py": "Niándǐ gōngrén bù hǎo zhāo.",
+   "ex_ko": "연말에는 작업자 구하기가 어려워요."
+  },
+  {
+   "id": "d005-28",
+   "cat": "생산",
+   "zh": "招工",
+   "py": "zhāogōng",
+   "ko": "인력 채용",
+   "ex_zh": "工厂最近招工很难。",
+   "ex_py": "Gōngchǎng zuìjìn zhāogōng hěn nán.",
+   "ex_ko": "공장이 요즘 인력 구하기가 어려워요."
+  },
+  {
+   "id": "d005-29",
+   "cat": "생산",
+   "zh": "外发",
+   "py": "wàifā",
+   "ko": "외주 처리",
+   "ex_zh": "印刷部分外发加工。",
+   "ex_py": "Yìnshuā bùfen wàifā jiāgōng.",
+   "ex_ko": "인쇄 부분은 외주로 가공합니다."
+  },
+  {
+   "id": "d005-30",
+   "cat": "생산",
+   "zh": "外协厂",
+   "py": "wàixiéchǎng",
+   "ko": "협력 공장",
+   "ex_zh": "这个件是外协厂做的。",
+   "ex_py": "Zhège jiàn shì wàixiéchǎng zuò de.",
+   "ex_ko": "이 부품은 협력 공장에서 만들었어요."
+  },
+  {
+   "id": "d005-31",
+   "cat": "품질",
+   "zh": "巡检",
+   "py": "xúnjiǎn",
+   "ko": "순회 검사",
+   "ex_zh": "品管每两小时巡检一次。",
+   "ex_py": "Pǐnguǎn měi liǎng xiǎoshí xúnjiǎn yí cì.",
+   "ex_ko": "품질 담당이 두 시간마다 순회 검사해요."
+  },
+  {
+   "id": "d005-32",
+   "cat": "품질",
+   "zh": "首件",
+   "py": "shǒujiàn",
+   "ko": "초도품",
+   "ex_zh": "首件确认没问题再生产。",
+   "ex_py": "Shǒujiàn quèrèn méi wèntí zài shēngchǎn.",
+   "ex_ko": "초도품 확인이 끝나면 생산합니다."
+  },
+  {
+   "id": "d005-33",
+   "cat": "품질",
+   "zh": "良品率",
+   "py": "liángpǐnlǜ",
+   "ko": "양품률",
+   "ex_zh": "这批良品率只有九成。",
+   "ex_py": "Zhè pī liángpǐnlǜ zhǐ yǒu jiǔ chéng.",
+   "ex_ko": "이번 물량은 양품률이 90%뿐이에요."
+  },
+  {
+   "id": "d005-34",
+   "cat": "품질",
+   "zh": "不良品",
+   "py": "bùliángpǐn",
+   "ko": "불량품",
+   "ex_zh": "不良品单独放一边。",
+   "ex_py": "Bùliángpǐn dāndú fàng yì biān.",
+   "ex_ko": "불량품은 따로 한쪽에 두세요."
+  },
+  {
+   "id": "d005-35",
+   "cat": "품질",
+   "zh": "报废",
+   "py": "bàofèi",
+   "ko": "폐기",
+   "ex_zh": "这些料只能报废了。",
+   "ex_py": "Zhèxiē liào zhǐ néng bàofèi le.",
+   "ex_ko": "이 자재들은 폐기할 수밖에 없어요."
+  },
+  {
+   "id": "d005-36",
+   "cat": "생산",
+   "zh": "补货",
+   "py": "bǔhuò",
+   "ko": "부족분 보충",
+   "ex_zh": "少的数量马上补货。",
+   "ex_py": "Shǎo de shùliàng mǎshàng bǔhuò.",
+   "ex_ko": "모자란 수량은 바로 보충합니다."
+  },
+  {
+   "id": "d005-37",
+   "cat": "납기",
+   "zh": "截止日期",
+   "py": "jiézhǐ rìqī",
+   "ko": "마감일",
+   "ex_zh": "订舱截止日期是周五。",
+   "ex_py": "Dìngcāng jiézhǐ rìqī shì zhōuwǔ.",
+   "ex_ko": "선복 예약 마감일은 금요일이에요."
+  },
+  {
+   "id": "d005-38",
+   "cat": "물류",
+   "zh": "订舱",
+   "py": "dìngcāng",
+   "ko": "선복 예약",
+   "ex_zh": "货好了马上订舱。",
+   "ex_py": "Huò hǎo le mǎshàng dìngcāng.",
+   "ex_ko": "물건이 준비되면 바로 선복을 예약합니다."
+  },
+  {
+   "id": "d005-39",
+   "cat": "물류",
+   "zh": "船期",
+   "py": "chuánqī",
+   "ko": "선적 일정",
+   "ex_zh": "船期改到下周三了。",
+   "ex_py": "Chuánqī gǎi dào xià zhōusān le.",
+   "ex_ko": "선적 일정이 다음 주 수요일로 바뀌었어요."
+  },
+  {
+   "id": "d005-40",
+   "cat": "납기",
+   "zh": "赶不上",
+   "py": "gǎn bu shàng",
+   "ko": "못 맞추다",
+   "ex_zh": "这样会赶不上船期。",
+   "ex_py": "Zhèyàng huì gǎn bu shàng chuánqī.",
+   "ex_ko": "이러면 선적 일정을 못 맞춥니다."
+  },
+  {
+   "id": "d005-41",
+   "cat": "납기",
+   "zh": "来得及",
+   "py": "lái de jí",
+   "ko": "시간에 맞출 수 있다",
+   "ex_zh": "月底出货来得及吗？",
+   "ex_py": "Yuèdǐ chūhuò lái de jí ma?",
+   "ex_ko": "월말 출하 시간 맞출 수 있나요?"
+  },
+  {
+   "id": "d005-42",
+   "cat": "납기",
+   "zh": "提前",
+   "py": "tíqián",
+   "ko": "앞당기다",
+   "ex_zh": "能不能提前三天交？",
+   "ex_py": "Néng bu néng tíqián sān tiān jiāo?",
+   "ex_ko": "사흘 앞당겨 납품할 수 있나요?"
+  },
+  {
+   "id": "d005-43",
+   "cat": "납기",
+   "zh": "推迟",
+   "py": "tuīchí",
+   "ko": "미루다",
+   "ex_zh": "出货要推迟一周。",
+   "ex_py": "Chūhuò yào tuīchí yì zhōu.",
+   "ex_ko": "출하를 일주일 미뤄야 해요."
+  },
+  {
+   "id": "d005-44",
+   "cat": "납기",
+   "zh": "准时",
+   "py": "zhǔnshí",
+   "ko": "제때",
+   "ex_zh": "这次一定准时出货。",
+   "ex_py": "Zhè cì yídìng zhǔnshí chūhuò.",
+   "ex_ko": "이번엔 반드시 제때 출하합니다."
+  },
+  {
+   "id": "d005-45",
+   "cat": "업무",
+   "zh": "跟进",
+   "py": "gēnjìn",
+   "ko": "후속 관리",
+   "ex_zh": "这个问题我会跟进。",
+   "ex_py": "Zhège wèntí wǒ huì gēnjìn.",
+   "ex_ko": "이 문제는 제가 계속 챙기겠습니다."
+  },
+  {
+   "id": "d005-46",
+   "cat": "업무",
+   "zh": "日报",
+   "py": "rìbào",
+   "ko": "일일 보고",
+   "ex_zh": "请每天发一份生产日报。",
+   "ex_py": "Qǐng měitiān fā yí fèn shēngchǎn rìbào.",
+   "ex_ko": "매일 생산 일일 보고를 보내 주세요."
+  },
+  {
+   "id": "d005-47",
+   "cat": "생산",
+   "zh": "瓶颈",
+   "py": "píngjǐng",
+   "ko": "병목",
+   "ex_zh": "现在包装环节是瓶颈。",
+   "ex_py": "Xiànzài bāozhuāng huánjié shì píngjǐng.",
+   "ex_ko": "지금은 포장 공정이 병목이에요."
+  },
+  {
+   "id": "d005-48",
+   "cat": "생산",
+   "zh": "设备",
+   "py": "shèbèi",
+   "ko": "설비",
+   "ex_zh": "有台设备坏了正在修。",
+   "ex_py": "Yǒu tái shèbèi huài le zhèngzài xiū.",
+   "ex_ko": "설비 한 대가 고장 나서 수리 중이에요."
+  },
+  {
+   "id": "d005-49",
+   "cat": "생산",
+   "zh": "保养",
+   "py": "bǎoyǎng",
+   "ko": "정비",
+   "ex_zh": "机器每月保养一次。",
+   "ex_py": "Jīqì měi yuè bǎoyǎng yí cì.",
+   "ex_ko": "기계는 매달 한 번 정비해요."
+  },
+  {
+   "id": "d005-50",
+   "cat": "업무",
+   "zh": "现场",
+   "py": "xiànchǎng",
+   "ko": "현장",
+   "ex_zh": "我明天去现场看看。",
+   "ex_py": "Wǒ míngtiān qù xiànchǎng kànkan.",
+   "ex_ko": "내일 현장에 가서 볼게요."
+  },
+  {
+   "id": "d005-51",
+   "cat": "업무",
+   "zh": "拍视频",
+   "py": "pāi shìpín",
+   "ko": "영상 촬영",
+   "ex_zh": "请拍个生产视频给我看。",
+   "ex_py": "Qǐng pāi ge shēngchǎn shìpín gěi wǒ kàn.",
+   "ex_ko": "생산 영상을 찍어서 보여 주세요."
+  },
+  {
+   "id": "d005-52",
+   "cat": "병원",
+   "zh": "医院",
+   "py": "yīyuàn",
+   "ko": "병원",
+   "ex_zh": "附近哪家医院比较好？",
+   "ex_py": "Fùjìn nǎ jiā yīyuàn bǐjiào hǎo?",
+   "ex_ko": "근처에 어느 병원이 괜찮아요?"
+  },
+  {
+   "id": "d005-53",
+   "cat": "병원",
+   "zh": "看病",
+   "py": "kànbìng",
+   "ko": "진료받다",
+   "ex_zh": "我下午请假去医院看病。",
+   "ex_py": "Wǒ xiàwǔ qǐngjià qù yīyuàn kànbìng.",
+   "ex_ko": "오후에 휴가 내고 병원에 진료받으러 가요."
+  },
+  {
+   "id": "d005-54",
+   "cat": "병원",
+   "zh": "门诊",
+   "py": "ménzhěn",
+   "ko": "외래 진료",
+   "ex_zh": "门诊早上八点开始。",
+   "ex_py": "Ménzhěn zǎoshang bā diǎn kāishǐ.",
+   "ex_ko": "외래 진료는 아침 8시에 시작해요."
+  },
+  {
+   "id": "d005-55",
+   "cat": "병원",
+   "zh": "急诊",
+   "py": "jízhěn",
+   "ko": "응급실",
+   "ex_zh": "晚上不舒服只能挂急诊。",
+   "ex_py": "Wǎnshang bù shūfu zhǐ néng guà jízhěn.",
+   "ex_ko": "밤에 아프면 응급실로 갈 수밖에 없어요."
+  },
+  {
+   "id": "d005-56",
+   "cat": "병원",
+   "zh": "国际部",
+   "py": "guójìbù",
+   "ko": "국제 진료부",
+   "ex_zh": "这家医院的国际部能说韩语。",
+   "ex_py": "Zhè jiā yīyuàn de guójìbù néng shuō Hányǔ.",
+   "ex_ko": "이 병원 국제 진료부는 한국어가 돼요."
+  },
+  {
+   "id": "d005-57",
+   "cat": "병원",
+   "zh": "科室",
+   "py": "kēshì",
+   "ko": "진료과",
+   "ex_zh": "请问该挂哪个科室？",
+   "ex_py": "Qǐngwèn gāi guà nǎge kēshì?",
+   "ex_ko": "어느 진료과로 접수해야 하나요?"
+  },
+  {
+   "id": "d005-58",
+   "cat": "병원",
+   "zh": "内科",
+   "py": "nèikē",
+   "ko": "내과",
+   "ex_zh": "感冒挂内科就行。",
+   "ex_py": "Gǎnmào guà nèikē jiù xíng.",
+   "ex_ko": "감기는 내과로 접수하면 돼요."
+  },
+  {
+   "id": "d005-59",
+   "cat": "병원",
+   "zh": "感冒",
+   "py": "gǎnmào",
+   "ko": "감기",
+   "ex_zh": "我好像有点感冒了。",
+   "ex_py": "Wǒ hǎoxiàng yǒudiǎn gǎnmào le.",
+   "ex_ko": "감기 기운이 좀 있는 것 같아요."
+  },
+  {
+   "id": "d005-60",
+   "cat": "병원",
+   "zh": "咳嗽",
+   "py": "késou",
+   "ko": "기침",
+   "ex_zh": "我已经咳嗽好几天了。",
+   "ex_py": "Wǒ yǐjīng késou hǎo jǐ tiān le.",
+   "ex_ko": "벌써 며칠째 기침을 해요."
+  },
+  {
+   "id": "d005-61",
+   "cat": "병원",
+   "zh": "嗓子疼",
+   "py": "sǎngzi téng",
+   "ko": "목이 아프다",
+   "ex_zh": "嗓子疼得说不出话。",
+   "ex_py": "Sǎngzi téng de shuō bu chū huà.",
+   "ex_ko": "목이 아파서 말이 안 나와요."
+  },
+  {
+   "id": "d005-62",
+   "cat": "병원",
+   "zh": "拉肚子",
+   "py": "lā dùzi",
+   "ko": "설사하다",
+   "ex_zh": "吃坏东西拉肚子了。",
+   "ex_py": "Chī huài dōngxi lā dùzi le.",
+   "ex_ko": "뭘 잘못 먹어서 설사했어요."
+  },
+  {
+   "id": "d005-63",
+   "cat": "병원",
+   "zh": "头疼",
+   "py": "tóuténg",
+   "ko": "두통",
+   "ex_zh": "昨晚开始一直头疼。",
+   "ex_py": "Zuówǎn kāishǐ yìzhí tóuténg.",
+   "ex_ko": "어젯밤부터 계속 머리가 아파요."
+  },
+  {
+   "id": "d005-64",
+   "cat": "병원",
+   "zh": "过敏",
+   "py": "guòmǐn",
+   "ko": "알레르기",
+   "ex_zh": "我对青霉素过敏。",
+   "ex_py": "Wǒ duì qīngméisù guòmǐn.",
+   "ex_ko": "저는 페니실린 알레르기가 있어요."
+  },
+  {
+   "id": "d005-65",
+   "cat": "병원",
+   "zh": "量体温",
+   "py": "liáng tǐwēn",
+   "ko": "체온을 재다",
+   "ex_zh": "护士先给你量体温。",
+   "ex_py": "Hùshi xiān gěi nǐ liáng tǐwēn.",
+   "ex_ko": "간호사가 먼저 체온을 재 줄 거예요."
+  },
+  {
+   "id": "d005-66",
+   "cat": "병원",
+   "zh": "验血",
+   "py": "yànxiě",
+   "ko": "혈액 검사",
+   "ex_zh": "医生让我先去验血。",
+   "ex_py": "Yīshēng ràng wǒ xiān qù yànxiě.",
+   "ex_ko": "의사가 먼저 혈액 검사를 하래요."
+  },
+  {
+   "id": "d005-67",
+   "cat": "병원",
+   "zh": "拍片",
+   "py": "pāipiàn",
+   "ko": "엑스레이 촬영",
+   "ex_zh": "脚扭了要拍片看看。",
+   "ex_py": "Jiǎo niǔ le yào pāipiàn kànkan.",
+   "ex_ko": "발을 삐어서 엑스레이를 찍어 봐야 해요."
+  },
+  {
+   "id": "d005-68",
+   "cat": "병원",
+   "zh": "打针",
+   "py": "dǎzhēn",
+   "ko": "주사 맞다",
+   "ex_zh": "不用打针，吃药就行。",
+   "ex_py": "Búyòng dǎzhēn, chī yào jiù xíng.",
+   "ex_ko": "주사는 필요 없고 약만 먹으면 돼요."
+  },
+  {
+   "id": "d005-69",
+   "cat": "병원",
+   "zh": "输液",
+   "py": "shūyè",
+   "ko": "수액 맞다",
+   "ex_zh": "医生说要输液三天。",
+   "ex_py": "Yīshēng shuō yào shūyè sān tiān.",
+   "ex_ko": "의사가 사흘간 수액을 맞으래요."
+  },
+  {
+   "id": "d005-70",
+   "cat": "약국",
+   "zh": "处方",
+   "py": "chǔfāng",
+   "ko": "처방전",
+   "ex_zh": "这种药要凭处方买。",
+   "ex_py": "Zhè zhǒng yào yào píng chǔfāng mǎi.",
+   "ex_ko": "이 약은 처방전이 있어야 살 수 있어요."
+  },
+  {
+   "id": "d005-71",
+   "cat": "약국",
+   "zh": "药店",
+   "py": "yàodiàn",
+   "ko": "약국",
+   "ex_zh": "楼下就有一家药店。",
+   "ex_py": "Lóuxià jiù yǒu yì jiā yàodiàn.",
+   "ex_ko": "아래층에 바로 약국이 있어요."
+  },
+  {
+   "id": "d005-72",
+   "cat": "약국",
+   "zh": "退烧药",
+   "py": "tuìshāoyào",
+   "ko": "해열제",
+   "ex_zh": "家里还有退烧药吗？",
+   "ex_py": "Jiālǐ hái yǒu tuìshāoyào ma?",
+   "ex_ko": "집에 해열제 아직 있어요?"
+  },
+  {
+   "id": "d005-73",
+   "cat": "약국",
+   "zh": "消炎药",
+   "py": "xiāoyányào",
+   "ko": "소염제",
+   "ex_zh": "消炎药一天吃三次。",
+   "ex_py": "Xiāoyányào yì tiān chī sān cì.",
+   "ex_ko": "소염제는 하루 세 번 드세요."
+  },
+  {
+   "id": "d005-74",
+   "cat": "약국",
+   "zh": "创可贴",
+   "py": "chuāngkětiē",
+   "ko": "반창고",
+   "ex_zh": "手划破了贴个创可贴。",
+   "ex_py": "Shǒu huá pò le tiē ge chuāngkětiē.",
+   "ex_ko": "손을 베어서 반창고를 붙였어요."
+  },
+  {
+   "id": "d005-75",
+   "cat": "약국",
+   "zh": "饭后",
+   "py": "fàn hòu",
+   "ko": "식후",
+   "ex_zh": "这个药饭后半小时吃。",
+   "ex_py": "Zhège yào fàn hòu bàn xiǎoshí chī.",
+   "ex_ko": "이 약은 식후 30분에 드세요."
+  },
+  {
+   "id": "d005-76",
+   "cat": "약국",
+   "zh": "副作用",
+   "py": "fùzuòyòng",
+   "ko": "부작용",
+   "ex_zh": "这个药有副作用吗？",
+   "ex_py": "Zhège yào yǒu fùzuòyòng ma?",
+   "ex_ko": "이 약은 부작용이 있나요?"
+  },
+  {
+   "id": "d005-77",
+   "cat": "병원",
+   "zh": "医保",
+   "py": "yībǎo",
+   "ko": "의료보험",
+   "ex_zh": "外国人能用医保吗？",
+   "ex_py": "Wàiguórén néng yòng yībǎo ma?",
+   "ex_ko": "외국인도 의료보험을 쓸 수 있나요?"
+  },
+  {
+   "id": "d005-78",
+   "cat": "병원",
+   "zh": "病假",
+   "py": "bìngjià",
+   "ko": "병가",
+   "ex_zh": "我明天想请一天病假。",
+   "ex_py": "Wǒ míngtiān xiǎng qǐng yì tiān bìngjià.",
+   "ex_ko": "내일 하루 병가를 내고 싶어요."
+  },
+  {
+   "id": "d005-79",
+   "cat": "병원",
+   "zh": "住院",
+   "py": "zhùyuàn",
+   "ko": "입원",
+   "ex_zh": "要住院观察两天。",
+   "ex_py": "Yào zhùyuàn guānchá liǎng tiān.",
+   "ex_ko": "이틀 입원해서 지켜봐야 해요."
+  },
+  {
+   "id": "d005-80",
+   "cat": "병원",
+   "zh": "复诊",
+   "py": "fùzhěn",
+   "ko": "재진",
+   "ex_zh": "一周后再来复诊。",
+   "ex_py": "Yì zhōu hòu zài lái fùzhěn.",
+   "ex_ko": "일주일 뒤에 다시 진료받으러 오세요."
+  },
+  {
+   "id": "d005-81",
+   "cat": "병원",
+   "zh": "多喝水",
+   "py": "duō hē shuǐ",
+   "ko": "물 많이 마시기",
+   "ex_zh": "多喝水，好好休息。",
+   "ex_py": "Duō hē shuǐ, hǎohǎo xiūxi.",
+   "ex_ko": "물 많이 마시고 푹 쉬세요."
+  },
+  {
+   "id": "d005-82",
+   "cat": "병원",
+   "zh": "体检",
+   "py": "tǐjiǎn",
+   "ko": "건강검진",
+   "ex_zh": "公司每年组织体检。",
+   "ex_py": "Gōngsī měinián zǔzhī tǐjiǎn.",
+   "ex_ko": "회사에서 매년 건강검진을 해요."
+  }
+ ]
+}
