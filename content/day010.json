@@ -1,0 +1,817 @@
+{
+ "id": "day010",
+ "title": "10일차 · 통관·수출 서류 / 호텔·출장 숙소",
+ "date": "2026-12-28",
+ "items": [
+  {
+   "id": "d010-01",
+   "cat": "서류",
+   "zh": "商业发票",
+   "py": "shāngyè fāpiào",
+   "ko": "상업 송장",
+   "ex_zh": "商业发票要写清单价。",
+   "ex_py": "Shāngyè fāpiào yào xiě qīng dānjià.",
+   "ex_ko": "상업 송장에 단가를 명확히 써야 해요."
+  },
+  {
+   "id": "d010-02",
+   "cat": "서류",
+   "zh": "出口许可证",
+   "py": "chūkǒu xǔkězhèng",
+   "ko": "수출 허가증",
+   "ex_zh": "这个产品要出口许可证吗？",
+   "ex_py": "Zhège chǎnpǐn yào chūkǒu xǔkězhèng ma?",
+   "ex_ko": "이 제품은 수출 허가증이 필요한가요?"
+  },
+  {
+   "id": "d010-03",
+   "cat": "통관",
+   "zh": "报关单",
+   "py": "bàoguāndān",
+   "ko": "수출 신고서",
+   "ex_zh": "报关单数量要跟实际一致。",
+   "ex_py": "Bàoguāndān shùliàng yào gēn shíjì yízhì.",
+   "ex_ko": "신고서 수량은 실제와 일치해야 해요."
+  },
+  {
+   "id": "d010-04",
+   "cat": "통관",
+   "zh": "报关行",
+   "py": "bàoguānháng",
+   "ko": "관세사 사무소",
+   "ex_zh": "我们委托报关行来做。",
+   "ex_py": "Wǒmen wěituō bàoguānháng lái zuò.",
+   "ex_ko": "관세사 사무소에 맡겨서 처리해요."
+  },
+  {
+   "id": "d010-05",
+   "cat": "서류",
+   "zh": "委托书",
+   "py": "wěituōshū",
+   "ko": "위임장",
+   "ex_zh": "请签一份报关委托书。",
+   "ex_py": "Qǐng qiān yí fèn bàoguān wěituōshū.",
+   "ex_ko": "통관 위임장에 서명해 주세요."
+  },
+  {
+   "id": "d010-06",
+   "cat": "통관",
+   "zh": "申报",
+   "py": "shēnbào",
+   "ko": "신고",
+   "ex_zh": "货值要如实申报。",
+   "ex_py": "Huòzhí yào rúshí shēnbào.",
+   "ex_ko": "물품 가격은 사실대로 신고해야 해요."
+  },
+  {
+   "id": "d010-07",
+   "cat": "통관",
+   "zh": "申报价值",
+   "py": "shēnbào jiàzhí",
+   "ko": "신고 가격",
+   "ex_zh": "申报价值写多少合适？",
+   "ex_py": "Shēnbào jiàzhí xiě duōshao héshì?",
+   "ex_ko": "신고 가격은 얼마로 쓰는 게 좋을까요?"
+  },
+  {
+   "id": "d010-08",
+   "cat": "통관",
+   "zh": "低报",
+   "py": "dībào",
+   "ko": "저가 신고",
+   "ex_zh": "低报被查到要罚款。",
+   "ex_py": "Dībào bèi chá dào yào fákuǎn.",
+   "ex_ko": "저가 신고가 걸리면 벌금을 내요."
+  },
+  {
+   "id": "d010-09",
+   "cat": "세금",
+   "zh": "关税",
+   "py": "guānshuì",
+   "ko": "관세",
+   "ex_zh": "韩国这边关税是多少？",
+   "ex_py": "Hánguó zhèbiān guānshuì shì duōshao?",
+   "ex_ko": "한국 쪽 관세는 얼마예요?"
+  },
+  {
+   "id": "d010-10",
+   "cat": "세금",
+   "zh": "增值税",
+   "py": "zēngzhíshuì",
+   "ko": "부가가치세",
+   "ex_zh": "进口还要交增值税。",
+   "ex_py": "Jìnkǒu hái yào jiāo zēngzhíshuì.",
+   "ex_ko": "수입하면 부가세도 내야 해요."
+  },
+  {
+   "id": "d010-11",
+   "cat": "세금",
+   "zh": "税率",
+   "py": "shuìlǜ",
+   "ko": "세율",
+   "ex_zh": "这个编码税率比较高。",
+   "ex_py": "Zhège biānmǎ shuìlǜ bǐjiào gāo.",
+   "ex_ko": "이 세번은 세율이 비교적 높아요."
+  },
+  {
+   "id": "d010-12",
+   "cat": "세금",
+   "zh": "免税",
+   "py": "miǎnshuì",
+   "ko": "면세",
+   "ex_zh": "样品价值低可以免税。",
+   "ex_py": "Yàngpǐn jiàzhí dī kěyǐ miǎnshuì.",
+   "ex_ko": "샘플은 가격이 낮으면 면세돼요."
+  },
+  {
+   "id": "d010-13",
+   "cat": "세금",
+   "zh": "自贸协定",
+   "py": "zìmào xiédìng",
+   "ko": "자유무역협정",
+   "ex_zh": "中韩自贸协定可以减税。",
+   "ex_py": "Zhōng-Hán zìmào xiédìng kěyǐ jiǎnshuì.",
+   "ex_ko": "한중 자유무역협정으로 관세를 줄일 수 있어요."
+  },
+  {
+   "id": "d010-14",
+   "cat": "통관",
+   "zh": "商检",
+   "py": "shāngjiǎn",
+   "ko": "상품 검사",
+   "ex_zh": "这类产品出口要商检。",
+   "ex_py": "Zhè lèi chǎnpǐn chūkǒu yào shāngjiǎn.",
+   "ex_ko": "이런 제품은 수출할 때 상품 검사가 필요해요."
+  },
+  {
+   "id": "d010-15",
+   "cat": "통관",
+   "zh": "法检",
+   "py": "fǎjiǎn",
+   "ko": "법정 검사",
+   "ex_zh": "食品接触类属于法检。",
+   "ex_py": "Shípǐn jiēchù lèi shǔyú fǎjiǎn.",
+   "ex_ko": "식품 접촉 제품은 법정 검사 대상이에요."
+  },
+  {
+   "id": "d010-16",
+   "cat": "무역",
+   "zh": "一般贸易",
+   "py": "yìbān màoyì",
+   "ko": "일반 무역",
+   "ex_zh": "我们走一般贸易出口。",
+   "ex_py": "Wǒmen zǒu yìbān màoyì chūkǒu.",
+   "ex_ko": "저희는 일반 무역 방식으로 수출해요."
+  },
+  {
+   "id": "d010-17",
+   "cat": "무역",
+   "zh": "买单出口",
+   "py": "mǎidān chūkǒu",
+   "ko": "명의 대여 수출",
+   "ex_zh": "工厂没资质只能买单出口。",
+   "ex_py": "Gōngchǎng méi zīzhì zhǐ néng mǎidān chūkǒu.",
+   "ex_ko": "공장이 자격이 없어서 명의를 빌려 수출해요."
+  },
+  {
+   "id": "d010-18",
+   "cat": "서류",
+   "zh": "抬头",
+   "py": "táitóu",
+   "ko": "수취인 명의",
+   "ex_zh": "发票抬头写韩国公司。",
+   "ex_py": "Fāpiào táitóu xiě Hánguó gōngsī.",
+   "ex_ko": "송장 수취인은 한국 회사로 써요."
+  },
+  {
+   "id": "d010-19",
+   "cat": "서류",
+   "zh": "收货人",
+   "py": "shōuhuòrén",
+   "ko": "수하인",
+   "ex_zh": "收货人信息要写全。",
+   "ex_py": "Shōuhuòrén xìnxī yào xiě quán.",
+   "ex_ko": "수하인 정보를 빠짐없이 써야 해요."
+  },
+  {
+   "id": "d010-20",
+   "cat": "서류",
+   "zh": "发货人",
+   "py": "fāhuòrén",
+   "ko": "송하인",
+   "ex_zh": "发货人写我们公司。",
+   "ex_py": "Fāhuòrén xiě wǒmen gōngsī.",
+   "ex_ko": "송하인은 저희 회사로 써요."
+  },
+  {
+   "id": "d010-21",
+   "cat": "서류",
+   "zh": "通知人",
+   "py": "tōngzhīrén",
+   "ko": "착화 통지처",
+   "ex_zh": "通知人跟收货人一样。",
+   "ex_py": "Tōngzhīrén gēn shōuhuòrén yíyàng.",
+   "ex_ko": "착화 통지처는 수하인과 같아요."
+  },
+  {
+   "id": "d010-22",
+   "cat": "서류",
+   "zh": "件数",
+   "py": "jiànshù",
+   "ko": "포장 개수",
+   "ex_zh": "件数一共两百零五箱。",
+   "ex_py": "Jiànshù yígòng liǎngbǎi líng wǔ xiāng.",
+   "ex_ko": "포장 개수는 총 205박스예요."
+  },
+  {
+   "id": "d010-23",
+   "cat": "서류",
+   "zh": "单据",
+   "py": "dānjù",
+   "ko": "서류",
+   "ex_zh": "出货单据都准备好了。",
+   "ex_py": "Chūhuò dānjù dōu zhǔnbèi hǎo le.",
+   "ex_ko": "출하 서류는 모두 준비됐어요."
+  },
+  {
+   "id": "d010-24",
+   "cat": "서류",
+   "zh": "一致",
+   "py": "yízhì",
+   "ko": "일치",
+   "ex_zh": "三份单据的数量要一致。",
+   "ex_py": "Sān fèn dānjù de shùliàng yào yízhì.",
+   "ex_ko": "세 서류의 수량이 일치해야 해요."
+  },
+  {
+   "id": "d010-25",
+   "cat": "서류",
+   "zh": "不符",
+   "py": "bùfú",
+   "ko": "불일치",
+   "ex_zh": "单据不符会被拒付。",
+   "ex_py": "Dānjù bùfú huì bèi jùfù.",
+   "ex_ko": "서류가 불일치하면 지급 거절돼요."
+  },
+  {
+   "id": "d010-26",
+   "cat": "서류",
+   "zh": "签发",
+   "py": "qiānfā",
+   "ko": "발급",
+   "ex_zh": "证书下周可以签发。",
+   "ex_py": "Zhèngshū xià zhōu kěyǐ qiānfā.",
+   "ex_ko": "증명서는 다음 주에 발급돼요."
+  },
+  {
+   "id": "d010-27",
+   "cat": "서류",
+   "zh": "正本",
+   "py": "zhèngběn",
+   "ko": "원본",
+   "ex_zh": "正本单据快递给银行。",
+   "ex_py": "Zhèngběn dānjù kuàidì gěi yínháng.",
+   "ex_ko": "원본 서류는 은행에 택배로 보내요."
+  },
+  {
+   "id": "d010-28",
+   "cat": "서류",
+   "zh": "副本",
+   "py": "fùběn",
+   "ko": "사본",
+   "ex_zh": "副本先发邮件给我。",
+   "ex_py": "Fùběn xiān fā yóujiàn gěi wǒ.",
+   "ex_ko": "사본은 먼저 메일로 보내 주세요."
+  },
+  {
+   "id": "d010-29",
+   "cat": "서류",
+   "zh": "寄单",
+   "py": "jìdān",
+   "ko": "서류 발송",
+   "ex_zh": "开船后三天内寄单。",
+   "ex_py": "Kāichuán hòu sān tiān nèi jìdān.",
+   "ex_ko": "출항 후 사흘 안에 서류를 보내요."
+  },
+  {
+   "id": "d010-30",
+   "cat": "서류",
+   "zh": "电子版",
+   "py": "diànzǐbǎn",
+   "ko": "전자본",
+   "ex_zh": "先发电子版给我核对。",
+   "ex_py": "Xiān fā diànzǐbǎn gěi wǒ héduì.",
+   "ex_ko": "먼저 전자본을 보내 확인하게 해 주세요."
+  },
+  {
+   "id": "d010-31",
+   "cat": "서류",
+   "zh": "扫描件",
+   "py": "sǎomiáojiàn",
+   "ko": "스캔본",
+   "ex_zh": "扫描件要清楚一点。",
+   "ex_py": "Sǎomiáojiàn yào qīngchu yìdiǎn.",
+   "ex_ko": "스캔본은 좀 더 선명해야 해요."
+  },
+  {
+   "id": "d010-32",
+   "cat": "결제",
+   "zh": "外汇",
+   "py": "wàihuì",
+   "ko": "외환",
+   "ex_zh": "公司有外汇账户吗？",
+   "ex_py": "Gōngsī yǒu wàihuì zhànghù ma?",
+   "ex_ko": "회사에 외환 계좌가 있나요?"
+  },
+  {
+   "id": "d010-33",
+   "cat": "결제",
+   "zh": "收汇",
+   "py": "shōuhuì",
+   "ko": "외화 수금",
+   "ex_zh": "出口后要按时收汇。",
+   "ex_py": "Chūkǒu hòu yào ànshí shōuhuì.",
+   "ex_ko": "수출 후 제때 외화를 받아야 해요."
+  },
+  {
+   "id": "d010-34",
+   "cat": "결제",
+   "zh": "结汇",
+   "py": "jiéhuì",
+   "ko": "외화 환전",
+   "ex_zh": "美元到账后再结汇。",
+   "ex_py": "Měiyuán dàozhàng hòu zài jiéhuì.",
+   "ex_ko": "달러가 들어오면 그때 환전해요."
+  },
+  {
+   "id": "d010-35",
+   "cat": "통관",
+   "zh": "代理费",
+   "py": "dàilǐfèi",
+   "ko": "대행 수수료",
+   "ex_zh": "报关代理费一票多少？",
+   "ex_py": "Bàoguān dàilǐfèi yí piào duōshao?",
+   "ex_ko": "통관 대행비는 건당 얼마예요?"
+  },
+  {
+   "id": "d010-36",
+   "cat": "무역",
+   "zh": "出口资质",
+   "py": "chūkǒu zīzhì",
+   "ko": "수출 자격",
+   "ex_zh": "这家工厂有出口资质。",
+   "ex_py": "Zhè jiā gōngchǎng yǒu chūkǒu zīzhì.",
+   "ex_ko": "이 공장은 수출 자격이 있어요."
+  },
+  {
+   "id": "d010-37",
+   "cat": "무역",
+   "zh": "进出口权",
+   "py": "jìnchūkǒuquán",
+   "ko": "수출입권",
+   "ex_zh": "我们公司有进出口权。",
+   "ex_py": "Wǒmen gōngsī yǒu jìnchūkǒuquán.",
+   "ex_ko": "저희 회사는 수출입권이 있어요."
+  },
+  {
+   "id": "d010-38",
+   "cat": "통관",
+   "zh": "海关",
+   "py": "hǎiguān",
+   "ko": "세관",
+   "ex_zh": "海关要求补充说明。",
+   "ex_py": "Hǎiguān yāoqiú bǔchōng shuōmíng.",
+   "ex_ko": "세관에서 추가 설명을 요구해요."
+  },
+  {
+   "id": "d010-39",
+   "cat": "통관",
+   "zh": "扣货",
+   "py": "kòuhuò",
+   "ko": "화물 압류",
+   "ex_zh": "货被海关扣了。",
+   "ex_py": "Huò bèi hǎiguān kòu le.",
+   "ex_ko": "화물이 세관에 압류됐어요."
+  },
+  {
+   "id": "d010-40",
+   "cat": "통관",
+   "zh": "补材料",
+   "py": "bǔ cáiliào",
+   "ko": "서류 보완",
+   "ex_zh": "海关让我们补材料。",
+   "ex_py": "Hǎiguān ràng wǒmen bǔ cáiliào.",
+   "ex_ko": "세관에서 서류를 보완하래요."
+  },
+  {
+   "id": "d010-41",
+   "cat": "통관",
+   "zh": "敏感货",
+   "py": "mǐngǎnhuò",
+   "ko": "민감 화물",
+   "ex_zh": "带磁的算敏感货。",
+   "ex_py": "Dài cí de suàn mǐngǎnhuò.",
+   "ex_ko": "자석이 들어간 건 민감 화물이에요."
+  },
+  {
+   "id": "d010-42",
+   "cat": "통관",
+   "zh": "品牌授权",
+   "py": "pǐnpái shòuquán",
+   "ko": "브랜드 사용 허가",
+   "ex_zh": "有商标要提供品牌授权。",
+   "ex_py": "Yǒu shāngbiāo yào tígōng pǐnpái shòuquán.",
+   "ex_ko": "상표가 있으면 브랜드 사용 허가서를 내야 해요."
+  },
+  {
+   "id": "d010-43",
+   "cat": "통관",
+   "zh": "知识产权",
+   "py": "zhīshi chǎnquán",
+   "ko": "지식재산권",
+   "ex_zh": "海关很重视知识产权。",
+   "ex_py": "Hǎiguān hěn zhòngshì zhīshi chǎnquán.",
+   "ex_ko": "세관은 지식재산권을 아주 중시해요."
+  },
+  {
+   "id": "d010-44",
+   "cat": "통관",
+   "zh": "检疫",
+   "py": "jiǎnyì",
+   "ko": "검역",
+   "ex_zh": "食品出口要做检疫。",
+   "ex_py": "Shípǐn chūkǒu yào zuò jiǎnyì.",
+   "ex_ko": "식품은 수출 때 검역을 받아야 해요."
+  },
+  {
+   "id": "d010-45",
+   "cat": "업무",
+   "zh": "单证员",
+   "py": "dānzhèngyuán",
+   "ko": "서류 담당자",
+   "ex_zh": "单证员今天在做单。",
+   "ex_py": "Dānzhèngyuán jīntiān zài zuò dān.",
+   "ex_ko": "서류 담당자가 오늘 서류를 만들고 있어요."
+  },
+  {
+   "id": "d010-46",
+   "cat": "통관",
+   "zh": "预录入",
+   "py": "yù lùrù",
+   "ko": "사전 입력",
+   "ex_zh": "报关单先做预录入。",
+   "ex_py": "Bàoguāndān xiān zuò yù lùrù.",
+   "ex_ko": "신고서는 먼저 사전 입력을 해요."
+  },
+  {
+   "id": "d010-47",
+   "cat": "통관",
+   "zh": "申报要素",
+   "py": "shēnbào yàosù",
+   "ko": "신고 요소",
+   "ex_zh": "请提供材质和用途等申报要素。",
+   "ex_py": "Qǐng tígōng cáizhì hé yòngtú děng shēnbào yàosù.",
+   "ex_ko": "재질과 용도 등 신고 요소를 알려 주세요."
+  },
+  {
+   "id": "d010-48",
+   "cat": "통관",
+   "zh": "用途",
+   "py": "yòngtú",
+   "ko": "용도",
+   "ex_zh": "这个产品的用途是什么？",
+   "ex_py": "Zhège chǎnpǐn de yòngtú shì shénme?",
+   "ex_ko": "이 제품의 용도는 뭔가요?"
+  },
+  {
+   "id": "d010-49",
+   "cat": "무역",
+   "zh": "进口商",
+   "py": "jìnkǒushāng",
+   "ko": "수입업자",
+   "ex_zh": "进口商负责韩国清关。",
+   "ex_py": "Jìnkǒushāng fùzé Hánguó qīngguān.",
+   "ex_ko": "수입업자가 한국 통관을 맡아요."
+  },
+  {
+   "id": "d010-50",
+   "cat": "무역",
+   "zh": "出口商",
+   "py": "chūkǒushāng",
+   "ko": "수출업자",
+   "ex_zh": "出口商负责中国报关。",
+   "ex_py": "Chūkǒushāng fùzé Zhōngguó bàoguān.",
+   "ex_ko": "수출업자가 중국 통관을 맡아요."
+  },
+  {
+   "id": "d010-51",
+   "cat": "호텔",
+   "zh": "酒店",
+   "py": "jiǔdiàn",
+   "ko": "호텔",
+   "ex_zh": "帮我订工厂附近的酒店。",
+   "ex_py": "Bāng wǒ dìng gōngchǎng fùjìn de jiǔdiàn.",
+   "ex_ko": "공장 근처 호텔을 예약해 주세요."
+  },
+  {
+   "id": "d010-52",
+   "cat": "호텔",
+   "zh": "订房",
+   "py": "dìngfáng",
+   "ko": "객실 예약",
+   "ex_zh": "我想订两晚的房。",
+   "ex_py": "Wǒ xiǎng dìng liǎng wǎn de fáng.",
+   "ex_ko": "이틀 밤 방을 예약하고 싶어요."
+  },
+  {
+   "id": "d010-53",
+   "cat": "호텔",
+   "zh": "入住",
+   "py": "rùzhù",
+   "ko": "체크인",
+   "ex_zh": "几点可以办理入住？",
+   "ex_py": "Jǐ diǎn kěyǐ bànlǐ rùzhù?",
+   "ex_ko": "몇 시부터 체크인할 수 있어요?"
+  },
+  {
+   "id": "d010-54",
+   "cat": "호텔",
+   "zh": "退房",
+   "py": "tuìfáng",
+   "ko": "체크아웃",
+   "ex_zh": "明天中午十二点前退房。",
+   "ex_py": "Míngtiān zhōngwǔ shí'èr diǎn qián tuìfáng.",
+   "ex_ko": "내일 낮 12시 전에 체크아웃해요."
+  },
+  {
+   "id": "d010-55",
+   "cat": "호텔",
+   "zh": "前台",
+   "py": "qiántái",
+   "ko": "프런트",
+   "ex_zh": "有问题请打前台电话。",
+   "ex_py": "Yǒu wèntí qǐng dǎ qiántái diànhuà.",
+   "ex_ko": "문제가 있으면 프런트로 전화하세요."
+  },
+  {
+   "id": "d010-56",
+   "cat": "호텔",
+   "zh": "大床房",
+   "py": "dàchuángfáng",
+   "ko": "더블룸",
+   "ex_zh": "我要一间大床房。",
+   "ex_py": "Wǒ yào yì jiān dàchuángfáng.",
+   "ex_ko": "더블룸 하나 주세요."
+  },
+  {
+   "id": "d010-57",
+   "cat": "호텔",
+   "zh": "双床房",
+   "py": "shuāngchuángfáng",
+   "ko": "트윈룸",
+   "ex_zh": "我们两个人住双床房。",
+   "ex_py": "Wǒmen liǎng ge rén zhù shuāngchuángfáng.",
+   "ex_ko": "저희 둘은 트윈룸에 묵어요."
+  },
+  {
+   "id": "d010-58",
+   "cat": "호텔",
+   "zh": "含早",
+   "py": "hán zǎo",
+   "ko": "조식 포함",
+   "ex_zh": "房价含早吗？",
+   "ex_py": "Fángjià hán zǎo ma?",
+   "ex_ko": "방값에 조식이 포함돼요?"
+  },
+  {
+   "id": "d010-59",
+   "cat": "호텔",
+   "zh": "房卡",
+   "py": "fángkǎ",
+   "ko": "객실 카드",
+   "ex_zh": "房卡消磁了打不开门。",
+   "ex_py": "Fángkǎ xiāocí le dǎ bu kāi mén.",
+   "ex_ko": "카드키가 안 먹어서 문이 안 열려요."
+  },
+  {
+   "id": "d010-60",
+   "cat": "호텔",
+   "zh": "叫醒服务",
+   "py": "jiàoxǐng fúwù",
+   "ko": "모닝콜",
+   "ex_zh": "明早六点叫醒服务。",
+   "ex_py": "Míng zǎo liù diǎn jiàoxǐng fúwù.",
+   "ex_ko": "내일 아침 6시에 모닝콜 부탁해요."
+  },
+  {
+   "id": "d010-61",
+   "cat": "호텔",
+   "zh": "延迟退房",
+   "py": "yánchí tuìfáng",
+   "ko": "레이트 체크아웃",
+   "ex_zh": "可以延迟退房到两点吗？",
+   "ex_py": "Kěyǐ yánchí tuìfáng dào liǎng diǎn ma?",
+   "ex_ko": "2시까지 체크아웃을 늦출 수 있나요?"
+  },
+  {
+   "id": "d010-62",
+   "cat": "호텔",
+   "zh": "寄存行李",
+   "py": "jìcún xíngli",
+   "ko": "짐 보관",
+   "ex_zh": "退房后能寄存行李吗？",
+   "ex_py": "Tuìfáng hòu néng jìcún xíngli ma?",
+   "ex_ko": "체크아웃 후 짐을 맡길 수 있나요?"
+  },
+  {
+   "id": "d010-63",
+   "cat": "호텔",
+   "zh": "打扫房间",
+   "py": "dǎsǎo fángjiān",
+   "ko": "객실 청소",
+   "ex_zh": "麻烦下午来打扫房间。",
+   "ex_py": "Máfan xiàwǔ lái dǎsǎo fángjiān.",
+   "ex_ko": "오후에 방 청소 부탁드려요."
+  },
+  {
+   "id": "d010-64",
+   "cat": "호텔",
+   "zh": "请勿打扰",
+   "py": "qǐng wù dǎrǎo",
+   "ko": "방해 금지",
+   "ex_zh": "门口挂着请勿打扰。",
+   "ex_py": "Ménkǒu guà zhe qǐng wù dǎrǎo.",
+   "ex_ko": "문 앞에 방해 금지 표시를 걸어 뒀어요."
+  },
+  {
+   "id": "d010-65",
+   "cat": "호텔",
+   "zh": "毛巾",
+   "py": "máojīn",
+   "ko": "수건",
+   "ex_zh": "能再送两条毛巾吗？",
+   "ex_py": "Néng zài sòng liǎng tiáo máojīn ma?",
+   "ex_ko": "수건 두 장 더 갖다 주실 수 있나요?"
+  },
+  {
+   "id": "d010-66",
+   "cat": "호텔",
+   "zh": "吹风机",
+   "py": "chuīfēngjī",
+   "ko": "헤어드라이어",
+   "ex_zh": "房间里的吹风机坏了。",
+   "ex_py": "Fángjiān lǐ de chuīfēngjī huài le.",
+   "ex_ko": "방에 있는 드라이어가 고장 났어요."
+  },
+  {
+   "id": "d010-67",
+   "cat": "호텔",
+   "zh": "拖鞋",
+   "py": "tuōxié",
+   "ko": "슬리퍼",
+   "ex_zh": "拖鞋在衣柜里面。",
+   "ex_py": "Tuōxié zài yīguì lǐmiàn.",
+   "ex_ko": "슬리퍼는 옷장 안에 있어요."
+  },
+  {
+   "id": "d010-68",
+   "cat": "호텔",
+   "zh": "洗漱用品",
+   "py": "xǐshù yòngpǐn",
+   "ko": "세면도구",
+   "ex_zh": "酒店不提供洗漱用品。",
+   "ex_py": "Jiǔdiàn bù tígōng xǐshù yòngpǐn.",
+   "ex_ko": "호텔에서 세면도구를 안 줘요."
+  },
+  {
+   "id": "d010-69",
+   "cat": "호텔",
+   "zh": "隔音",
+   "py": "géyīn",
+   "ko": "방음",
+   "ex_zh": "这个房间隔音不好。",
+   "ex_py": "Zhège fángjiān géyīn bù hǎo.",
+   "ex_ko": "이 방은 방음이 안 좋아요."
+  },
+  {
+   "id": "d010-70",
+   "cat": "호텔",
+   "zh": "换房",
+   "py": "huànfáng",
+   "ko": "방 교체",
+   "ex_zh": "太吵了能换房吗？",
+   "ex_py": "Tài chǎo le néng huànfáng ma?",
+   "ex_ko": "너무 시끄러운데 방을 바꿀 수 있나요?"
+  },
+  {
+   "id": "d010-71",
+   "cat": "호텔",
+   "zh": "携程",
+   "py": "Xiéchéng",
+   "ko": "씨트립",
+   "ex_zh": "我在携程上订的。",
+   "ex_py": "Wǒ zài Xiéchéng shang dìng de.",
+   "ex_ko": "씨트립에서 예약했어요."
+  },
+  {
+   "id": "d010-72",
+   "cat": "호텔",
+   "zh": "协议价",
+   "py": "xiéyìjià",
+   "ko": "기업 협약가",
+   "ex_zh": "公司跟酒店有协议价。",
+   "ex_py": "Gōngsī gēn jiǔdiàn yǒu xiéyìjià.",
+   "ex_ko": "회사가 호텔과 협약가가 있어요."
+  },
+  {
+   "id": "d010-73",
+   "cat": "호텔",
+   "zh": "连住",
+   "py": "lián zhù",
+   "ko": "연박",
+   "ex_zh": "连住三晚有优惠吗？",
+   "ex_py": "Lián zhù sān wǎn yǒu yōuhuì ma?",
+   "ex_ko": "3박 연박하면 할인 있나요?"
+  },
+  {
+   "id": "d010-74",
+   "cat": "호텔",
+   "zh": "商务中心",
+   "py": "shāngwù zhōngxīn",
+   "ko": "비즈니스 센터",
+   "ex_zh": "商务中心可以打印吗？",
+   "ex_py": "Shāngwù zhōngxīn kěyǐ dǎyìn ma?",
+   "ex_ko": "비즈니스 센터에서 인쇄할 수 있나요?"
+  },
+  {
+   "id": "d010-75",
+   "cat": "호텔",
+   "zh": "打印",
+   "py": "dǎyìn",
+   "ko": "인쇄",
+   "ex_zh": "帮我打印两份合同。",
+   "ex_py": "Bāng wǒ dǎyìn liǎng fèn hétong.",
+   "ex_ko": "계약서 두 부를 인쇄해 주세요."
+  },
+  {
+   "id": "d010-76",
+   "cat": "호텔",
+   "zh": "健身房",
+   "py": "jiànshēnfáng",
+   "ko": "헬스장",
+   "ex_zh": "健身房在几楼？",
+   "ex_py": "Jiànshēnfáng zài jǐ lóu?",
+   "ex_ko": "헬스장은 몇 층이에요?"
+  },
+  {
+   "id": "d010-77",
+   "cat": "호텔",
+   "zh": "自助早餐",
+   "py": "zìzhù zǎocān",
+   "ko": "조식 뷔페",
+   "ex_zh": "自助早餐在二楼餐厅。",
+   "ex_py": "Zìzhù zǎocān zài èr lóu cāntīng.",
+   "ex_ko": "조식 뷔페는 2층 식당이에요."
+  },
+  {
+   "id": "d010-78",
+   "cat": "호텔",
+   "zh": "机场接送",
+   "py": "jīchǎng jiēsòng",
+   "ko": "공항 픽업",
+   "ex_zh": "酒店有机场接送吗？",
+   "ex_py": "Jiǔdiàn yǒu jīchǎng jiēsòng ma?",
+   "ex_ko": "호텔에 공항 픽업 서비스가 있나요?"
+  },
+  {
+   "id": "d010-79",
+   "cat": "호텔",
+   "zh": "涉外酒店",
+   "py": "shèwài jiǔdiàn",
+   "ko": "외국인 투숙 가능 호텔",
+   "ex_zh": "外国人要住涉外酒店。",
+   "ex_py": "Wàiguórén yào zhù shèwài jiǔdiàn.",
+   "ex_ko": "외국인은 외국인 투숙 가능 호텔에 묵어야 해요."
+  },
+  {
+   "id": "d010-80",
+   "cat": "호텔",
+   "zh": "民宿",
+   "py": "mínsù",
+   "ko": "민박",
+   "ex_zh": "景区附近民宿很多。",
+   "ex_py": "Jǐngqū fùjìn mínsù hěn duō.",
+   "ex_ko": "관광지 근처엔 민박이 많아요."
+  },
+  {
+   "id": "d010-81",
+   "cat": "호텔",
+   "zh": "无烟房",
+   "py": "wúyānfáng",
+   "ko": "금연실",
+   "ex_zh": "请给我安排无烟房。",
+   "ex_py": "Qǐng gěi wǒ ānpái wúyānfáng.",
+   "ex_ko": "금연실로 배정해 주세요."
+  }
+ ]
+}
